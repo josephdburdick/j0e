@@ -6,6 +6,7 @@ import {
 import { SOCIAL_IMAGE } from "@/lib/socialImage"
 import type { Metadata, Viewport } from "next"
 import { Archivo, Inter, JetBrains_Mono } from "next/font/google"
+import Script from "next/script"
 
 import api from "../api"
 import "./globals.css"
@@ -211,6 +212,10 @@ export default async function RootLayout({
       >
         <ThemeColorSync />
         <DataProvider data={siteData}>{children}</DataProvider>
+        <Script
+          src="https://addtohome.com/s/j0e.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )
