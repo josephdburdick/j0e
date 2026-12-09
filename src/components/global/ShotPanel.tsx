@@ -4,6 +4,7 @@ import { ScreenshotLightbox } from "@/components/global/ScreenshotLightbox"
 import { triggerHaptic } from "@/lib/haptics"
 import type { Screenshot } from "@/lib/screenshots"
 import { cn } from "@/lib/utils"
+import { Device } from "@present-day/device"
 import Image from "next/image"
 import { type ReactNode, useState } from "react"
 
@@ -24,16 +25,14 @@ function shotSizes(shot: Screenshot) {
 
 function PhoneFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="[container-type:inline-size]">
-      <div className="rounded-[15cqw] bg-[#101317] p-[3cqw] shadow-[0_24px_40px_-24px_rgba(0,0,0,0.55)] ring-1 ring-inset ring-white/10">
-        <div className="overflow-hidden rounded-[12cqw] bg-black">
-          <div className="flex h-[10cqw] items-center justify-center">
-            <span className="h-[4.6cqw] w-[26cqw] rounded-full bg-[#101317]" />
-          </div>
-          {children}
-        </div>
-      </div>
-    </div>
+    <Device
+      device="iphone-16-pro"
+      safeArea="reserve"
+      statusBarStyle="light"
+      className="w-full"
+    >
+      {children}
+    </Device>
   )
 }
 
@@ -115,7 +114,11 @@ export function ShotPanel({
               height={shot.height}
               sizes={shotSizes(shot)}
               loading="lazy"
-              className="block h-auto w-full"
+              className={
+                shot.kind === "mobile"
+                  ? "block size-full object-cover object-top"
+                  : "block h-auto w-full"
+              }
             />
           </Framed>
         </button>

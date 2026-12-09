@@ -51,19 +51,19 @@ apps:
     screenshots:
       - src: /assets/images/shots/cue-quest-explore.webp
         kind: mobile
-        width: 486
-        height: 851
-        alt: "Cue Quest explore view: a map of New York crowded with pool venue clusters, 475 places in view"
+        width: 804
+        height: 1556
+        alt: "Cue Quest explore view: a map of New York crowded with pool venue clusters, 489 places in view"
       - src: /assets/images/shots/cue-quest-profile.webp
         kind: mobile
-        width: 486
-        height: 851
-        alt: "Joe's Cue Quest profile: Pool Passport with 60 spots in 6 cities, 98 check-ins, 1,052 contributions"
+        width: 804
+        height: 1556
+        alt: "Joe's Cue Quest profile: Pool Passport with 61 places in 6 cities, 108 check-ins, 1,130 contributions"
       - src: /assets/images/shots/cue-quest-matches.webp
         kind: mobile
-        width: 486
-        height: 851
-        alt: "Cue Quest matches: 36 wins, 41 losses, and a list of recent 8-ball results"
+        width: 804
+        height: 1556
+        alt: "Cue Quest matches: a 59–58 record over 117 matches, a map of 112 played in New York, and rivalries with Kate and JohnnyShotMe"
     tagline: Track every match. Find your table.
     description: >
       Log wins against friends and find your next billiards spot. A match
