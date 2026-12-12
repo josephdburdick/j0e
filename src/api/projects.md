@@ -28,4 +28,12 @@ projects:
     npm: "@present-day/carousel"
     demo: https://present-day.github.io/carousel/
     summary: A headless carousel where the browser owns the physics
+  - name: device
+    npm: "@present-day/device"
+    demo: https://present-day.github.io/device/
+    summary: Phone and tablet frames drawn in CSS, with real safe areas
+  - name: animated-number
+    npm: "@present-day/animated-number"
+    demo: https://present-day.github.io/animated-number/
+    summary: A number that animates only the digits that change
 ---
