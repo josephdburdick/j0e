@@ -18,7 +18,7 @@ experience:
         description: >
           Founded and built Cue Quest, a family of billiards apps, from concept to production—owning strategy, design, and full-stack engineering end to end across nearly 5,000 commits.
 
-          - **Cue Quest app**: A match tracker and table finder for casual players. Log wins against friends, find the nearest billiards spot, and install it straight from the browser
+          - **Cue Quest app**: Finds a pool table today, and someone to play: more than 5,500 billiard spots in over 40 cities across 16 countries, live match scoring, and a pool passport. Released on the App Store and Google Play in December 2026, with a home screen widget and push notifications, and still free on the web
 
           - **Shot Clock**: A tournament shot clock released on the App Store and Google Play in November 2026. A spare tablet becomes the display, the host runs it from their phone, and spectators watch live in the browser over Supabase Realtime
 
