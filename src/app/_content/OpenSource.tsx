@@ -62,7 +62,13 @@ export default async function OpenSource() {
                 role="cell"
                 className="flex-[2_1_240px] font-mono text-[13px] text-dim"
               >
-                npm i {project.npm}
+                npm i{" "}
+                <a
+                  href={`https://www.npmjs.com/package/${project.npm}`}
+                  className="underline underline-offset-4 hover:text-ink"
+                >
+                  {project.npm}
+                </a>
               </code>
               <span
                 role="cell"
