@@ -64,13 +64,25 @@ apps:
         width: 804
         height: 1556
         alt: "Cue Quest matches: a 59–58 record over 117 matches, a map of 112 played in New York, and rivalries with Kate and JohnnyShotMe"
-    tagline: Track every match. Find your table.
+    tagline: Find a pool table today, and someone to play.
     description: >
-      Log wins against friends and find your next billiards spot. A match
-      tracker built for casual players, not leagues. It installs from the
-      browser, with no app store in the way.
-    status: Live · web app · since 2023
+      A map of more than 5,500 billiard spots in over 40 cities across 16
+      countries, with the players who play there. Check in, say you're free to
+      play, and score the match live. Free, with no ads and no purchases.
+    status: iOS, Android and web · since 2023
     links:
+      - url: https://apps.apple.com/app/id6842629045
+        label: Download on the App Store
+        badge:
+          light: /assets/images/badges/app-store-download-en-black.svg
+          dark: /assets/images/badges/app-store-download-en-white.svg
+      - url: https://play.google.com/store/apps/details?id=app.cuequest
+        label: Get it on Google Play
+        badge:
+          light: /assets/images/badges/google-play-download-en.png
+          dark: /assets/images/badges/google-play-download-en.png
+          width: 564
+          height: 168
       - url: https://cue.quest
         label: cue.quest
     tags: [Next.js, TypeScript, Supabase]

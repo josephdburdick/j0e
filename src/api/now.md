@@ -1,8 +1,17 @@
 ---
 title: Now
-updated: 2026-11-14
+updated: 2026-12-15
 items:
   - lead: Just shipped
+    name: Cue Quest
+    tail: to the
+    links:
+      - label: App Store
+        href: https://apps.apple.com/app/id6842629045
+      - label: Google Play
+        href: https://play.google.com/store/apps/details?id=app.cuequest
+    icon: /assets/images/apps/cue-quest.webp
+  - lead: Also on the stores
     name: Cue Quest Shot Clock
     tail: to the
     links:
