@@ -35,9 +35,14 @@ export default async function ClientWork() {
           </li>
         ))}
       </ul>
-      <Link href="/resume" className="text-link self-start">
-        Full résumé
-      </Link>
+      <div className="flex flex-wrap gap-x-8">
+        <Link href="/resume" className="text-link">
+          Full résumé
+        </Link>
+        <Link href="/archive" className="text-link">
+          Earlier work, 2010 to 2014
+        </Link>
+      </div>
     </Chapter>
   )
 }
