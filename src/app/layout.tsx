@@ -1,3 +1,4 @@
+import { AppShell } from "@/components/global/AppShell"
 import { BottomMenu } from "@/components/global/BottomMenu"
 import { ThemeColorSync } from "@/components/global/ThemeColorSync"
 import {
@@ -54,15 +55,21 @@ export async function generateMetadata(): Promise<Metadata> {
     manifest: "/manifest.webmanifest",
     icons: {
       icon: [
-        { url: "/assets/images/meta/icon.png", sizes: "192x192" },
         {
-          url: "/assets/images/meta/icon.png",
+          url: "/assets/images/meta/icon-192.png",
+          sizes: "192x192",
+          type: "image/png",
+        },
+        {
+          url: "/assets/images/meta/icon-512.png",
           sizes: "512x512",
           type: "image/png",
         },
       ],
-      apple: [{ url: "/assets/images/meta/icon.png", sizes: "180x180" }],
-      shortcut: "/assets/images/meta/icon.png",
+      apple: [
+        { url: "/assets/images/meta/apple-touch-icon.png", sizes: "180x180" },
+      ],
+      shortcut: "/assets/images/meta/icon-192.png",
       other: [
         {
           rel: "apple-touch-startup-image",
@@ -216,6 +223,7 @@ export default async function RootLayout({
         <DataProvider data={siteData}>
           {children}
           <BottomMenu />
+          <AppShell />
         </DataProvider>
         <Script
           src="https://addtohome.com/s/j0e.js"

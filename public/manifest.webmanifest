@@ -16,22 +16,28 @@
   "id": "j0e-me-portfolio",
   "icons": [
     {
-      "src": "/assets/images/meta/icon.png",
+      "src": "/assets/images/meta/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/images/meta/icon.png",
+      "src": "/assets/images/meta/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/images/meta/icon.png",
-      "sizes": "180x180",
+      "src": "/assets/images/meta/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/images/meta/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "screenshots": [
@@ -52,12 +58,34 @@
   "background_color": "#ffffff",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "display_override": [
-    "window-controls-overlay",
-    "standalone",
-    "minimal-ui"
-  ],
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "edge_side_panel": {
     "preferred_width": 400
-  }
+  },
+  "shortcuts": [
+    {
+      "name": "Posts",
+      "short_name": "Posts",
+      "url": "/posts",
+      "icons": [
+        {
+          "src": "/assets/images/meta/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Start a project",
+      "short_name": "Start",
+      "url": "/start?from=shortcut",
+      "icons": [
+        {
+          "src": "/assets/images/meta/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }
