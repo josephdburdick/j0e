@@ -1,3 +1,4 @@
+import { BottomMenu } from "@/components/global/BottomMenu"
 import { ThemeColorSync } from "@/components/global/ThemeColorSync"
 import {
   DataProvider,
@@ -27,6 +28,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   userScalable: true,
+  viewportFit: "cover",
   themeColor: "#f3f4f1",
 }
 
@@ -208,10 +210,13 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${archivo.variable} ${jetbrainsMono.variable}`}
+        className={`${inter.variable} ${archivo.variable} ${jetbrainsMono.variable} pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0`}
       >
         <ThemeColorSync />
-        <DataProvider data={siteData}>{children}</DataProvider>
+        <DataProvider data={siteData}>
+          {children}
+          <BottomMenu />
+        </DataProvider>
         <Script
           src="https://addtohome.com/s/j0e.js"
           strategy="afterInteractive"
