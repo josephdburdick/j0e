@@ -16,4 +16,7 @@
     "run_worker_first": ["/api/*", "/posts/*"],
   },
   "send_email": [{ "name": "EMAIL" }],
+  "analytics_engine_datasets": [
+    { "binding": "EVENTS", "dataset": "j0e_events" },
+  ],
 }

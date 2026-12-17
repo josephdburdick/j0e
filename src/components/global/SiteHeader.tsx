@@ -6,6 +6,7 @@ import { ThemeToggle } from "@/components/global/ThemeToggle"
 import LatestPostBalloon from "@/components/posts/LatestPostBalloon"
 import { useApi } from "@/components/providers/DataProvider"
 import { useLogoGif } from "@/hooks/useLogoGif"
+import { withFrom } from "@/lib/startForm"
 import Link from "next/link"
 
 const SECTIONS = [
@@ -53,7 +54,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <a
-              href={cta.url}
+              href={withFrom(cta.url, "header")}
               className="bg-ink px-2.5 py-3 text-sm text-paper transition-colors hover:bg-brand hover:text-on-brand md:px-[18px] md:text-base"
             >
               {cta.label}

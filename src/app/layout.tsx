@@ -1,5 +1,6 @@
 import { AppShell } from "@/components/global/AppShell"
 import { BottomMenu } from "@/components/global/BottomMenu"
+import { PageViews } from "@/components/global/PageViews"
 import { ThemeColorSync } from "@/components/global/ThemeColorSync"
 import {
   DataProvider,
@@ -230,6 +231,7 @@ export default async function RootLayout({
           <BottomMenu />
           <AppShell />
         </DataProvider>
+        <PageViews />
         <Script
           src="https://addtohome.com/s/j0e.js"
           strategy="afterInteractive"

@@ -229,3 +229,72 @@ test("accepts a message at the limit in multi-byte characters", async () => {
   assert.equal(response.status, 200)
   assert.equal(sent.length, 1)
 })
+
+function dataset() {
+  const points = []
+  return { points, EVENTS: { writeDataPoint: (point) => points.push(point) } }
+}
+
+test("a sent inquiry is counted once, by source", async () => {
+  const { points, EVENTS } = dataset()
+  const { env, fetchImpl } = setup({ env: { EVENTS } })
+  const response = await handleStart(post(valid), env, fetchImpl)
+  assert.equal(response.status, 200)
+  assert.deepEqual(points, [
+    { blobs: ["submit", "/start", "hero"], indexes: ["submit"] },
+  ])
+})
+
+test("a failed send is not counted", async () => {
+  const { points, EVENTS } = dataset()
+  const { env, fetchImpl } = setup({ sendThrows: true, env: { EVENTS } })
+  await handleStart(post(valid), env, fetchImpl)
+  assert.deepEqual(points, [])
+})
+
+function beacon(body, { origin = "https://j0e.me", method = "POST" } = {}) {
+  return new Request("https://j0e.me/api/event", {
+    method,
+    headers: {
+      "content-type": "text/plain",
+      ...(origin && { Origin: origin }),
+    },
+    body: method === "POST" ? JSON.stringify(body) : undefined,
+  })
+}
+
+test("a page view beacon is counted with its path and source", async () => {
+  const { points, EVENTS } = dataset()
+  const { env } = setup({ env: { EVENTS } })
+  const response = await worker.fetch(
+    beacon({ type: "view", path: "/start", from: "header" }),
+    env,
+  )
+  assert.equal(response.status, 204)
+  assert.deepEqual(points, [
+    { blobs: ["view", "/start", "header"], indexes: ["view"] },
+  ])
+})
+
+test("beacons can't count submissions, other origins or junk", async () => {
+  const { points, EVENTS } = dataset()
+  const { env } = setup({ env: { EVENTS } })
+  for (const request of [
+    beacon({ type: "submit", path: "/start", from: "hero" }),
+    beacon({ type: "view", path: "/" }, { origin: "https://evil.example" }),
+    beacon({ type: "view", path: "/start?email=a@b.c" }),
+  ]) {
+    assert.equal((await worker.fetch(request, env)).status, 204)
+  }
+  assert.equal(
+    (await worker.fetch(beacon(null, { method: "GET" }), env)).status,
+    405,
+  )
+  assert.deepEqual(points, [])
+})
+
+test("events are dropped quietly without the dataset binding", async () => {
+  const { env } = setup()
+  const response = await worker.fetch(beacon({ type: "view", path: "/" }), env)
+  assert.equal(response.status, 204)
+})
