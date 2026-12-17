@@ -4,15 +4,21 @@ import Icon from "@/components/global/Icon"
 import useBlueskyPosts from "@/hooks/useBlueskyPosts"
 import { summarizePost } from "@/lib/bluesky.mjs"
 import { triggerHaptic } from "@/lib/haptics"
-import * as Dialog from "@radix-ui/react-dialog"
+import { Suspense, lazy, useRef, useState } from "react"
 
-import LatestPostDialog from "./LatestPostDialog"
 import { postTimeLabel, useNow } from "./PostTime"
+
+// The dialog and Radix load on first use, not with every page.
+const loadDialog = () => import("./LatestPostDialog")
+const LatestPostDialog = lazy(loadDialog)
 
 /** The newest Bluesky post as a speech balloon spoken by the logo. */
 export default function LatestPostBalloon() {
   const { posts } = useBlueskyPosts()
   const now = useNow()
+  const [open, setOpen] = useState(false)
+  const [used, setUsed] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
   const [latest] = posts
   if (!latest) return null
 
@@ -20,10 +26,18 @@ export default function LatestPostBalloon() {
   const tiny = postTimeLabel(latest.createdAt, now, "tiny")
 
   return (
-    <Dialog.Root>
-      <Dialog.Trigger
-        aria-label={`Latest post, ${long}. Open.`}
-        onClick={() => triggerHaptic("selection")}
+    <>
+      <button
+        ref={trigger}
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onPointerDown={loadDialog}
+        onClick={() => {
+          triggerHaptic("selection")
+          setUsed(true)
+          setOpen(true)
+        }}
         className="relative flex min-w-0 items-center gap-2.5 border-2 border-ink bg-surface px-2 py-1.5 text-sm font-medium text-ink shadow-[3px_3px_0_var(--ink)] transition-[transform,box-shadow] duration-75 animate-in fade-in zoom-in-75 fill-mode-both [animation-delay:400ms] [animation-duration:250ms] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_var(--ink)] motion-reduce:animate-none lg:px-3 lg:py-2 lg:shadow-[4px_4px_0_var(--ink)] xl:max-w-[300px]"
       >
         <svg
@@ -46,12 +60,30 @@ export default function LatestPostBalloon() {
         <span className="hidden min-w-0 truncate xl:block">
           {summarizePost(latest)}
         </span>
-        <span className="label shrink-0 text-[11px] lg:hidden">{tiny}</span>
-        <span className="label hidden shrink-0 text-[11px] text-dim lg:inline">
+        <span className="sr-only">Latest post, {long}</span>
+        <span
+          aria-hidden="true"
+          className="label shrink-0 text-[11px] lg:hidden"
+        >
+          {tiny}
+        </span>
+        <span
+          aria-hidden="true"
+          className="label hidden shrink-0 text-[11px] text-dim lg:inline"
+        >
           {long}
         </span>
-      </Dialog.Trigger>
-      <LatestPostDialog post={latest} />
-    </Dialog.Root>
+      </button>
+      {used && (
+        <Suspense>
+          <LatestPostDialog
+            post={latest}
+            open={open}
+            onOpenChange={setOpen}
+            returnFocusTo={trigger}
+          />
+        </Suspense>
+      )}
+    </>
   )
 }

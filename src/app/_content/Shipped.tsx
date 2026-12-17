@@ -168,7 +168,7 @@ export default async function Shipped() {
           <ShotPanel
             title={app.name}
             screenshots={app.screenshots}
-            className="flex-[3_1_460px]"
+            className="flex-[3_1_460px] py-9"
           />
           {index % 2 === 1 && <AppDetails app={app} />}
         </article>

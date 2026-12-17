@@ -1,0 +1,45 @@
+name: Quality
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.5"
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run test
+      # Same fresh data as the deploy build, so the posts list doesn't grow
+      # after hydration and the layout-shift check measures what ships.
+      - run: node scripts/fetch-npm-downloads.mjs
+      - run: node scripts/fetch-bluesky-posts.mjs
+      - run: bun run build
+      - name: First-load JS budget
+        run: node scripts/check-js-budget.mjs
+      - name: Lighthouse (mobile, 4G)
+        run: npx -y @lhci/cli@0.15 autorun
+      - name: Keep Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: .lighthouseci
+          include-hidden-files: true
+          if-no-files-found: ignore
