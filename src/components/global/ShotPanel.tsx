@@ -1,12 +1,11 @@
 "use client"
 
-import { ScreenshotLightbox } from "@/components/global/ScreenshotLightbox"
 import { triggerHaptic } from "@/lib/haptics"
 import type { Screenshot } from "@/lib/screenshots"
-import { cn } from "@/lib/utils"
 import { Device } from "@present-day/device"
+import { clsx } from "clsx"
 import Image from "next/image"
-import { type ReactNode, useState } from "react"
+import { type ReactNode, Suspense, lazy, useState } from "react"
 
 function shotClassName(shot: Screenshot, screenshots: Screenshot[]) {
   if (shot.kind === "wide") return "w-full max-w-[1080px]"
@@ -22,6 +21,14 @@ function shotSizes(shot: Screenshot) {
   if (shot.kind === "mobile") return "(min-width: 768px) 215px, 30vw"
   return "(min-width: 1024px) 620px, 90vw"
 }
+
+// The lightbox and its carousel and dialog code load on first use, not
+// with the page.
+const loadLightbox = () =>
+  import("@/components/global/ScreenshotLightbox").then((module) => ({
+    default: module.ScreenshotLightbox,
+  }))
+const ScreenshotLightbox = lazy(loadLightbox)
 
 function PhoneFrame({ children }: { children: ReactNode }) {
   return (
@@ -85,8 +92,8 @@ export function ShotPanel({
 
   return (
     <div
-      className={cn(
-        "cut flex min-w-0 flex-wrap items-end justify-center gap-5 bg-sunk px-6 py-9",
+      className={clsx(
+        "cut flex min-w-0 flex-wrap items-end justify-center gap-5 bg-sunk px-6",
         className,
       )}
     >
@@ -95,17 +102,18 @@ export function ShotPanel({
           key={shot.src}
           type="button"
           aria-haspopup="dialog"
-          aria-label={`Enlarge: ${shot.alt}`}
+          onPointerDown={loadLightbox}
           onClick={(event) => {
             triggerHaptic("selection")
             setOpener(event.currentTarget)
             setOpen(index)
           }}
-          className={cn(
+          className={clsx(
             "block cursor-zoom-in transition-transform hover:-translate-y-0.5 motion-reduce:transition-none",
             shotClassName(shot, screenshots),
           )}
         >
+          <span className="sr-only">Enlarge: </span>
           <Framed shot={shot}>
             <Image
               src={shot.src}
@@ -123,13 +131,17 @@ export function ShotPanel({
           </Framed>
         </button>
       ))}
-      <ScreenshotLightbox
-        title={title}
-        screenshots={screenshots}
-        index={open}
-        onClose={() => setOpen(null)}
-        returnFocusTo={opener}
-      />
+      {opener && (
+        <Suspense>
+          <ScreenshotLightbox
+            title={title}
+            screenshots={screenshots}
+            index={open}
+            onClose={() => setOpen(null)}
+            returnFocusTo={opener}
+          />
+        </Suspense>
+      )}
     </div>
   )
 }

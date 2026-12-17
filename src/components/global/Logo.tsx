@@ -51,9 +51,11 @@ const HOVER_INTENT_DELAY_MS = 150
 
 function shouldAvoidHeavyPreload(): boolean {
   if (typeof navigator === "undefined") return false
-  const connection = (navigator as Navigator & {
-    connection?: { saveData?: boolean; effectiveType?: string }
-  }).connection
+  const connection = (
+    navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string }
+    }
+  ).connection
   if (!connection) return false
   return (
     connection.saveData === true ||
@@ -201,6 +203,29 @@ function isSvgLogoElement(node: React.ReactNode): node is SvgLogoElement {
   return React.isValidElement(node) && node.type === "svg"
 }
 
+/** True once the window has loaded and the browser has a quiet moment. */
+function useAfterLoad() {
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    let idle = 0
+    const markReady = () => {
+      const schedule =
+        window.requestIdleCallback ??
+        ((callback: () => void) => window.setTimeout(callback, 200))
+      idle = schedule(() => setReady(true))
+    }
+    if (document.readyState === "complete") markReady()
+    else window.addEventListener("load", markReady, { once: true })
+    return () => {
+      window.removeEventListener("load", markReady)
+      if (idle) (window.cancelIdleCallback ?? window.clearTimeout)(idle)
+    }
+  }, [])
+
+  return ready
+}
+
 export function Logo({
   url,
   width,
@@ -234,10 +259,19 @@ export function Logo({
     return values.filter((value, index) => values.indexOf(value) === index)
   }, [svgFillUrl, svgHoverFillUrls])
 
-  /** Which GIF is visible; falls back so SSR / pre-effect paint still shows one fill. */
+  const fillReady = useAfterLoad()
+
+  /**
+   * Which GIF is visible. None until the page has loaded: the fills are
+   * 1-2 MB each, and requested from the server HTML they competed with the
+   * first paint on mobile. Until then the logo is solid ink.
+   */
   const resolvedFillUrl = useMemo(
-    () => activeSvgFillUrl ?? svgFillUrl ?? hoverFillPool[0],
-    [activeSvgFillUrl, svgFillUrl, hoverFillPool],
+    () =>
+      fillReady
+        ? (activeSvgFillUrl ?? svgFillUrl ?? hoverFillPool[0])
+        : undefined,
+    [fillReady, activeSvgFillUrl, svgFillUrl, hoverFillPool],
   )
 
   useEffect(() => {
@@ -297,7 +331,10 @@ export function Logo({
     if (!canHoverLoop || !hasHoverIntent || hoverFillPool.length <= 1) return
     if (shouldAvoidHeavyPreload()) return
 
-    const currentIndex = Math.max(hoverFillPool.indexOf(resolvedFillUrl ?? ""), 0)
+    const currentIndex = Math.max(
+      hoverFillPool.indexOf(resolvedFillUrl ?? ""),
+      0,
+    )
     const nextFillUrl = hoverFillPool[(currentIndex + 1) % hoverFillPool.length]
     if (!nextFillUrl || nextFillUrl === resolvedFillUrl) return
 
@@ -340,8 +377,7 @@ export function Logo({
     const svgLogo = logoSlot
 
     const maskChildren = applyMaskToSvgChildren(svgLogo.props.children)
-    const { x: vbX, y: vbY, width: vbW, height: vbH } =
-      parseSvgViewBox(svgLogo)
+    const { x: vbX, y: vbY, width: vbW, height: vbH } = parseSvgViewBox(svgLogo)
 
     return React.cloneElement(svgLogo, {
       children: (
@@ -360,6 +396,16 @@ export function Logo({
               {maskChildren}
             </mask>
           </defs>
+          {!resolvedFillUrl && (
+            <rect
+              x={vbX}
+              y={vbY}
+              width={vbW}
+              height={vbH}
+              fill="currentColor"
+              mask={`url(#${fillMaskId})`}
+            />
+          )}
           {resolvedFillUrl && (
             <image
               href={resolvedFillUrl}
@@ -375,12 +421,7 @@ export function Logo({
         </>
       ),
     })
-  }, [
-    resolvedFillUrl,
-    fillMaskId,
-    hasFillableSvgSlot,
-    logoSlot,
-  ])
+  }, [resolvedFillUrl, fillMaskId, hasFillableSvgSlot, logoSlot])
 
   return (
     <div className="z-50 dark:invert">

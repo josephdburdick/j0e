@@ -20,10 +20,13 @@ const archivo = Archivo({
   axes: ["wdth"],
   variable: "--font-archivo",
 })
+// Only the small uppercase labels use the mono face, so it loads with the
+// page instead of being preloaded ahead of the first paint.
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-jetbrains",
+  preload: false,
 })
 
 export const viewport: Viewport = {
@@ -232,10 +235,7 @@ export default async function RootLayout({
           <AppShell />
         </DataProvider>
         <PageViews />
-        <Script
-          src="https://addtohome.com/s/j0e.js"
-          strategy="afterInteractive"
-        />
+        <Script src="https://addtohome.com/s/j0e.js" strategy="lazyOnload" />
       </body>
     </html>
   )

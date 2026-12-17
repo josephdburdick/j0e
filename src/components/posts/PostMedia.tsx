@@ -14,6 +14,7 @@ function PostImages({ images }: Pick<BlueskyPost, "images">) {
           href={image.fullsize}
           target="_blank"
           rel="noreferrer"
+          aria-label={image.alt ? undefined : "Open image"}
           className="block bg-sunk"
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- remote CDN image in a static export */}

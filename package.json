@@ -12,7 +12,8 @@
     "fetch:npm": "node scripts/fetch-npm-downloads.mjs",
     "fetch:bluesky": "node scripts/fetch-bluesky-posts.mjs",
     "funnel": "node scripts/funnel.mjs",
-    "test": "node --test \"src/**/*.test.{mjs,ts}\" \"worker/**/*.test.mjs\""
+    "test": "node --test \"src/**/*.test.{mjs,ts}\" \"worker/**/*.test.mjs\"",
+    "budget": "node scripts/check-js-budget.mjs"
   },
   "dependencies": {
     "@present-day/carousel": "0.0.2",
