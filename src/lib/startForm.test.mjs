@@ -126,6 +126,7 @@ test("viaFrom reads only allowlisted tags", () => {
   assert.equal(viaFrom("?from=hero"), "hero")
   assert.equal(viaFrom("?from=present-day"), "present-day")
   assert.equal(viaFrom("?from=menu"), "menu")
+  assert.equal(viaFrom("?from=shortcut"), "shortcut")
   assert.equal(viaFrom("?from=evil"), null)
   assert.equal(viaFrom(""), null)
 })

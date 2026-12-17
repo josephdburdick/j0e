@@ -1,6 +1,13 @@
 export type Intent = "product" | "existing" | "system" | "contract" | "other"
 export type StepId = "intent" | "details" | "message" | "contact"
-export type Via = "hero" | "contact" | "now" | "links" | "present-day" | "menu"
+export type Via =
+  | "hero"
+  | "contact"
+  | "now"
+  | "links"
+  | "present-day"
+  | "menu"
+  | "shortcut"
 
 export type Answers = {
   intent: Intent | null
@@ -152,6 +159,7 @@ export const VIA_TAGS: Via[] = [
   "links",
   "present-day",
   "menu",
+  "shortcut",
 ]
 
 export const LIMITS = {

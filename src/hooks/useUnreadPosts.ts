@@ -6,6 +6,10 @@ import { usePathname } from "next/navigation"
 import { useEffect, useSyncExternalStore } from "react"
 
 const KEY = "posts-last-seen"
+
+/** Where public/sw.js reads the last-seen time for the background badge. */
+const SW_CACHE = "meta-v1"
+const SW_KEY = "/__posts-last-seen"
 const listeners = new Set<() => void>()
 
 function read(): string | null {
@@ -16,12 +20,20 @@ function read(): string | null {
   }
 }
 
+function mirror(value: string) {
+  window.caches
+    ?.open(SW_CACHE)
+    .then((cache) => cache.put(SW_KEY, new Response(value)))
+    .catch(() => {})
+}
+
 function write(value: string) {
   try {
     window.localStorage.setItem(KEY, value)
   } catch {
     // Private mode or blocked storage: the dot just never shows.
   }
+  mirror(value)
   listeners.forEach((listener) => listener())
 }
 
@@ -50,6 +62,7 @@ export default function useUnreadPosts(): boolean {
     const seen = read()
     if (!seen) write(new Date().toISOString())
     else if (onPosts) write(new Date().toISOString())
+    else mirror(seen)
   }, [latest, onPosts])
 
   return !onPosts && hasUnread(latest, lastSeen)
