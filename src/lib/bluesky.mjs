@@ -179,6 +179,52 @@ export async function fetchPosts(actor = BLUESKY_HANDLE) {
 }
 
 /**
+ * Every original post, newest first, following the feed's cursor.
+ * `complete` is false when the page cap stopped it before the end.
+ * @param {string} [actor]
+ * @param {number} [maxPages]
+ * @returns {Promise<{ posts: BlueskyPost[], complete: boolean }>}
+ */
+export async function fetchAllPosts(actor = BLUESKY_HANDLE, maxPages = 50) {
+  /** @type {BlueskyPost[]} */
+  const posts = []
+  let cursor
+  for (let page = 0; page < maxPages; page++) {
+    const params = new URLSearchParams({
+      actor,
+      filter: "posts_no_replies",
+      limit: "100",
+    })
+    if (cursor) params.set("cursor", cursor)
+    const response = await fetch(`${API}/app.bsky.feed.getAuthorFeed?${params}`)
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const json = await response.json()
+    posts.push(...normalizeFeed(json.feed ?? []))
+    cursor = json.cursor
+    if (!cursor || !json.feed?.length) return { posts, complete: true }
+  }
+  return { posts, complete: false }
+}
+
+/**
+ * The posts that keep a permalink. A complete fetch is the whole truth, so a
+ * post deleted on Bluesky drops out; an incomplete one only adds to what was
+ * already published, so nothing that had a page loses it.
+ * @param {BlueskyPost[]} previous
+ * @param {BlueskyPost[]} fetched
+ * @param {boolean} complete
+ * @returns {BlueskyPost[]}
+ */
+export function mergeArchive(previous, fetched, complete) {
+  const byUri = new Map()
+  for (const post of complete ? [] : previous) byUri.set(post.uri, post)
+  for (const post of fetched) byUri.set(post.uri, post)
+  return [...byUri.values()].sort((a, b) =>
+    b.createdAt.localeCompare(a.createdAt),
+  )
+}
+
+/**
  * One line for places that can't show the whole post, with a fallback for
  * posts that have no text.
  * @param {BlueskyPost} post

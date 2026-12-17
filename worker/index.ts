@@ -1,10 +1,11 @@
+import { servePost } from "./posts.ts"
 import { type Env, handleStart } from "./start.ts"
 
 const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
-    if (new URL(request.url).pathname === "/api/start") {
-      return handleStart(request, env)
-    }
+    const { pathname } = new URL(request.url)
+    if (pathname === "/api/start") return handleStart(request, env)
+    if (pathname.startsWith("/posts/")) return servePost(request, env.ASSETS)
     return env.ASSETS.fetch(request)
   },
 }

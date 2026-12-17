@@ -109,6 +109,11 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     alternates: {
       canonical: "https://j0e.me",
+      types: {
+        "application/atom+xml": [
+          { url: "https://j0e.me/posts/feed.xml", title: "Posts" },
+        ],
+      },
     },
   }
 }
