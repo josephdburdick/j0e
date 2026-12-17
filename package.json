@@ -11,6 +11,7 @@
     "generate-icons": "node scripts/generate-icons.js",
     "fetch:npm": "node scripts/fetch-npm-downloads.mjs",
     "fetch:bluesky": "node scripts/fetch-bluesky-posts.mjs",
+    "funnel": "node scripts/funnel.mjs",
     "test": "node --test \"src/**/*.test.{mjs,ts}\" \"worker/**/*.test.mjs\""
   },
   "dependencies": {

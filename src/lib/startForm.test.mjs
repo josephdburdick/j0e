@@ -10,6 +10,7 @@ import {
   validateAll,
   validateStep,
   viaFrom,
+  withFrom,
   withIntent,
 } from "./startForm.ts"
 
@@ -127,6 +128,7 @@ test("viaFrom reads only allowlisted tags", () => {
   assert.equal(viaFrom("?from=present-day"), "present-day")
   assert.equal(viaFrom("?from=menu"), "menu")
   assert.equal(viaFrom("?from=shortcut"), "shortcut")
+  assert.equal(viaFrom("?from=header"), "header")
   assert.equal(viaFrom("?from=evil"), null)
   assert.equal(viaFrom(""), null)
 })
@@ -215,4 +217,10 @@ test("firstInvalidField follows step order", async () => {
   assert.equal(firstInvalidField({ email: "x", message: "y" }), "message")
   assert.equal(firstInvalidField({ company: "x", name: "y" }), "name")
   assert.equal(firstInvalidField({}), null)
+})
+
+test("withFrom sets the source and keeps the rest of the query", () => {
+  assert.equal(withFrom("/start?from=contact", "header"), "/start?from=header")
+  assert.equal(withFrom("/start", "header"), "/start?from=header")
+  assert.equal(withFrom("/start?x=1", "header"), "/start?x=1&from=header")
 })

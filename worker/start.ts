@@ -1,3 +1,4 @@
+import type { SiteEvent } from "../src/lib/events.ts"
 import {
   type Answers,
   type Errors,
@@ -24,6 +25,18 @@ export interface Env {
   }
   CONTACT_TO: string
   TURNSTILE_SECRET: string
+  /** Workers Analytics Engine; absent in tests and local dev without it. */
+  EVENTS?: {
+    writeDataPoint(point: { blobs: string[]; indexes: string[] }): void
+  }
+}
+
+/** Counts an event: blobs are type, path and source, in that order. */
+export function record(env: Env, event: SiteEvent) {
+  env.EVENTS?.writeDataPoint({
+    blobs: [event.type, event.path, event.from ?? ""],
+    indexes: [event.type],
+  })
 }
 
 /** `website` is a honeypot: people never see it, so any value means a bot. */
@@ -44,7 +57,7 @@ const reply = (status: number, body: StartResponse) =>
   Response.json(body, { status })
 
 // Same-origin also covers `wrangler dev`, which rewrites both the URL and Origin.
-function originAllowed(request: Request) {
+export function originAllowed(request: Request) {
   const origin = request.headers.get("Origin") ?? ""
   return ORIGINS.includes(origin) || origin === new URL(request.url).origin
 }
@@ -131,5 +144,6 @@ export async function handleStart(
     return reply(502, { ok: false, error: "send" })
   }
 
+  record(env, { type: "submit", path: "/start", from: answers.via })
   return reply(200, { ok: true })
 }

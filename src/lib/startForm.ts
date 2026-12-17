@@ -8,6 +8,7 @@ export type Via =
   | "present-day"
   | "menu"
   | "shortcut"
+  | "header"
 
 export type Answers = {
   intent: Intent | null
@@ -160,6 +161,7 @@ export const VIA_TAGS: Via[] = [
   "present-day",
   "menu",
   "shortcut",
+  "header",
 ]
 
 export const LIMITS = {
@@ -226,6 +228,14 @@ export function normalizeLink(raw: string): string | null {
   } catch {
     return null
   }
+}
+
+/** `url` with its `from` source set to `via`, keeping any other query. */
+export function withFrom(url: string, via: Via): string {
+  const [path, query = ""] = url.split("?")
+  const params = new URLSearchParams(query)
+  params.set("from", via)
+  return `${path}?${params}`
 }
 
 export function viaFrom(search: string): Via | null {
