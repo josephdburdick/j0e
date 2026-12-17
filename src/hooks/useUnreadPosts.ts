@@ -49,7 +49,7 @@ export default function useUnreadPosts(): boolean {
   useEffect(() => {
     const seen = read()
     if (!seen) write(new Date().toISOString())
-    else if (onPosts && hasUnread(latest, seen)) write(latest!)
+    else if (onPosts) write(new Date().toISOString())
   }, [latest, onPosts])
 
   return !onPosts && hasUnread(latest, lastSeen)

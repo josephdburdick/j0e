@@ -106,9 +106,14 @@ export function BottomMenu() {
   const share = async () => {
     const url = window.location.href
     if (navigator.share) {
-      // A dismissed share sheet rejects; there is nothing to recover.
-      await navigator.share({ title: document.title, url }).catch(() => {})
-      return
+      try {
+        await navigator.share({ title: document.title, url })
+        return
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") {
+          return
+        }
+      }
     }
     await navigator.clipboard?.writeText(url)
     setCopied(true)
