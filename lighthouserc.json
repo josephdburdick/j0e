@@ -13,7 +13,7 @@
       "numberOfRuns": 3,
       "settings": {
         "throttlingMethod": "devtools",
-        "blockedUrlPatterns": ["*addtohome.com*"],
+        "blockedUrlPatterns": ["*addtohome.com*", "*/api/*"],
         "chromeFlags": "--headless=new --no-sandbox"
       }
     },

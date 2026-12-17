@@ -3,7 +3,7 @@
 import useMenuHidden from "@/hooks/useMenuHidden"
 import useUnreadPosts from "@/hooks/useUnreadPosts"
 import { triggerHaptic } from "@/lib/haptics"
-import { cn } from "@/lib/utils"
+import { clsx } from "clsx"
 import {
   ArrowRight,
   Briefcase,
@@ -21,7 +21,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { type ReactNode, useState } from "react"
 
 const item =
-  "relative flex min-w-0 flex-col items-center justify-center gap-[3px] text-[11px] font-medium leading-none text-ink transition-colors"
+  "relative flex min-w-0 flex-col items-center justify-center gap-[3px] text-[11px] leading-none transition-colors"
 const icon = "h-[22px] w-[22px] shrink-0"
 
 function Tab({
@@ -42,7 +42,7 @@ function Tab({
       href={href}
       aria-current={current ? "page" : undefined}
       onClick={() => triggerHaptic("selection")}
-      className={cn(item, current && "text-brand")}
+      className={clsx(item, "font-medium", current ? "text-brand" : "text-ink")}
     >
       <Icon aria-hidden strokeWidth={1.8} className={icon} />
       {label}
@@ -77,7 +77,7 @@ function Action({
         triggerHaptic("selection")
         onClick()
       }}
-      className={item}
+      className={clsx(item, "font-medium text-ink")}
     >
       <Icon aria-hidden strokeWidth={1.8} className={icon} />
       {children ?? label}
@@ -125,7 +125,7 @@ export function BottomMenu() {
   return (
     <nav
       aria-label="Menu"
-      className={cn(
+      className={clsx(
         "fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] transition-transform duration-200 ease-out focus-within:translate-y-0 motion-reduce:transition-none md:hidden",
         hidden && "translate-y-full",
       )}
@@ -144,10 +144,12 @@ export function BottomMenu() {
         <Link
           href="/start?from=menu"
           onClick={() => triggerHaptic("selection")}
-          className={cn(item, "bg-ink font-semibold text-paper")}
+          className={clsx(item, "bg-ink font-semibold text-paper")}
         >
           <ArrowRight aria-hidden strokeWidth={1.8} className={icon} />
-          Start
+          <span>
+            Start<span className="sr-only"> a project</span>
+          </span>
         </Link>
       </div>
       <div className="hidden h-14 grid-cols-5 standalone:grid">
