@@ -3,6 +3,7 @@ import { test } from "node:test"
 
 import {
   keepNonEmpty,
+  mergeArchive,
   normalizeFeed,
   rkeyFromHash,
   summarizePost,
@@ -147,4 +148,25 @@ test("keepNonEmpty keeps current posts when a fetch comes back empty", () => {
   const fresh = [{ ...basePost, rkey: "new" }]
   assert.equal(keepNonEmpty(current, fresh), fresh)
   assert.deepEqual(keepNonEmpty([], []), [])
+})
+
+test("mergeArchive keeps published posts unless the fetch was complete", () => {
+  const post = (uri, createdAt) => ({ uri, createdAt })
+  const old = post("at://a/1", "2026-01-01T00:00:00Z")
+  const kept = post("at://a/2", "2026-02-01T00:00:00Z")
+  const fresh = post("at://a/3", "2026-03-01T00:00:00Z")
+  const partial = mergeArchive(
+    [old, kept],
+    [fresh, { ...kept, text: "edited" }],
+    false,
+  )
+  assert.deepEqual(
+    partial.map((p) => p.uri),
+    ["at://a/3", "at://a/2", "at://a/1"],
+  )
+  assert.equal(partial[1].text, "edited")
+  assert.deepEqual(
+    mergeArchive([old, kept], [fresh, kept], true).map((p) => p.uri),
+    ["at://a/3", "at://a/2"],
+  )
 })

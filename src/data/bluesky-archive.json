@@ -1,0 +1,205 @@
+{
+  "handle": "j0e.me",
+  "fetchedAt": "2026-12-17T18:13:09.811Z",
+  "posts": [
+    {
+      "uri": "at://did:plc:32icriovqwfaxdd4an7fnqmo/app.bsky.feed.post/3n4ny76sttc2n",
+      "rkey": "3n4ny76sttc2n",
+      "url": "https://bsky.app/profile/j0e.me/post/3n4ny76sttc2n",
+      "createdAt": "2026-12-14T22:26:59.848Z",
+      "text": "Last year I wrote \"You Probably Don't Need Native.\" This week Cue Quest went live on the app stores.\n\nIt's still a web app: a native shell around app.cue.quest, plus a home screen widget and real notifications.\n\nWhat tipped it:\npresent.day/log/i-said-y...",
+      "segments": [
+        {
+          "text": "Last year I wrote \"You Probably Don't Need Native.\" This week Cue Quest went live on the app stores.\n\nIt's still a web app: a native shell around "
+        },
+        {
+          "text": "app.cue.quest",
+          "href": "https://app.cue.quest"
+        },
+        {
+          "text": ", plus a home screen widget and real notifications.\n\nWhat tipped it:\n"
+        },
+        {
+          "text": "present.day/log/i-said-y...",
+          "href": "https://present.day/log/i-said-you-dont-need-native"
+        }
+      ],
+      "images": [],
+      "counts": {
+        "likes": 0,
+        "reposts": 0,
+        "replies": 0
+      },
+      "external": {
+        "uri": "https://present.day/log/i-said-you-dont-need-native",
+        "title": "I Said You Probably Don't Need Native. Then I Shipped to the App Store.",
+        "description": "Cue Quest is on iPhone and Android. It's still a web app.",
+        "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:32icriovqwfaxdd4an7fnqmo/bafkreihmo6pc7zuctxa7udgtecp2ehc3uynelzv5meqtm22xkftmfxvwfy"
+      }
+    },
+    {
+      "uri": "at://did:plc:32icriovqwfaxdd4an7fnqmo/app.bsky.feed.post/3n4dhwl3ous2x",
+      "rkey": "3n4dhwl3ous2x",
+      "url": "https://bsky.app/profile/j0e.me/post/3n4dhwl3ous2x",
+      "createdAt": "2026-12-10T18:09:13.478Z",
+      "text": "So excited about the passion projects I'm working on. 😎",
+      "segments": [
+        {
+          "text": "So excited about the passion projects I'm working on. 😎"
+        }
+      ],
+      "images": [],
+      "counts": {
+        "likes": 1,
+        "reposts": 0,
+        "replies": 0
+      }
+    },
+    {
+      "uri": "at://did:plc:32icriovqwfaxdd4an7fnqmo/app.bsky.feed.post/3n3fgqwla2s27",
+      "rkey": "3n3fgqwla2s27",
+      "url": "https://bsky.app/profile/j0e.me/post/3n3fgqwla2s27",
+      "createdAt": "2026-11-28T19:28:18.302Z",
+      "text": "@present-day/drawer 3 is out. The whole drawer is now a scroll container, and every snap point is a CSS scroll-snap stop. Your phone scrolls it natively at full frame rate, even while JS is busy.\n\n  Built on Devon Govett's \"Scrolling is All You Need.\"\n\n  github.com/present-day/drawer",
+      "segments": [
+        {
+          "text": "@present-day/drawer 3 is out. The whole drawer is now a scroll container, and every snap point is a CSS scroll-snap stop. Your phone scrolls it natively at full frame rate, even while JS is busy.\n\n  Built on Devon Govett's \"Scrolling is All You Need.\"\n\n  "
+        },
+        {
+          "text": "github.com/present-day/drawer",
+          "href": "https://github.com/present-day/drawer"
+        }
+      ],
+      "images": [],
+      "counts": {
+        "likes": 0,
+        "reposts": 0,
+        "replies": 0
+      },
+      "external": {
+        "uri": "https://github.com/present-day/drawer",
+        "title": "GitHub - present-day/drawer: A React drawer that moves by native scrolling. Every snap point is a CSS scroll-snap stop, so swipes run at full frame rate even while JavaScript is busy.",
+        "description": "A React drawer that moves by native scrolling. Every snap point is a CSS scroll-snap stop, so swipes run at full frame rate even while JavaScript is busy. - present-day/drawer",
+        "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:32icriovqwfaxdd4an7fnqmo/bafkreifhmqeefniswo6srgeogrhgyy26ur3rhhrky22cezwjdjwderrgm4"
+      }
+    },
+    {
+      "uri": "at://did:plc:32icriovqwfaxdd4an7fnqmo/app.bsky.feed.post/3n33i7l5t322b",
+      "rkey": "3n33i7l5t322b",
+      "url": "https://bsky.app/profile/j0e.me/post/3n33i7l5t322b",
+      "createdAt": "2026-11-24T20:27:46.003Z",
+      "text": "You can't buy time; only someone else's.",
+      "segments": [
+        {
+          "text": "You can't buy time; only someone else's."
+        }
+      ],
+      "images": [],
+      "counts": {
+        "likes": 0,
+        "reposts": 0,
+        "replies": 0
+      }
+    },
+    {
+      "uri": "at://did:plc:32icriovqwfaxdd4an7fnqmo/app.bsky.feed.post/3n2lzpme6lc24",
+      "rkey": "3n2lzpme6lc24",
+      "url": "https://bsky.app/profile/j0e.me/post/3n2lzpme6lc24",
+      "createdAt": "2026-11-18T16:58:21.929Z",
+      "text": "As a boy I'd fold up notebook pages and each crease was a boundary of a device I would draw with screens and buttons I would use to find imaginary foes.\n\nNow I'm an app developer.",
+      "segments": [
+        {
+          "text": "As a boy I'd fold up notebook pages and each crease was a boundary of a device I would draw with screens and buttons I would use to find imaginary foes.\n\nNow I'm an app developer."
+        }
+      ],
+      "images": [],
+      "counts": {
+        "likes": 1,
+        "reposts": 0,
+        "replies": 0
+      }
+    },
+    {
+      "uri": "at://did:plc:32icriovqwfaxdd4an7fnqmo/app.bsky.feed.post/3mzw6xtxyts2v",
+      "rkey": "3mzw6xtxyts2v",
+      "url": "https://bsky.app/profile/j0e.me/post/3mzw6xtxyts2v",
+      "createdAt": "2026-11-10T00:33:52.816Z",
+      "text": "Released my first App store app. A shot clock for billiards!",
+      "segments": [
+        {
+          "text": "Released my first App store app. A shot clock for billiards!"
+        }
+      ],
+      "images": [
+        {
+          "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:32icriovqwfaxdd4an7fnqmo/bafkreiat73uym4fiksht6ea7aogwx5zdjdu5bafs7n2jikk2aok4taemz4",
+          "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:32icriovqwfaxdd4an7fnqmo/bafkreiat73uym4fiksht6ea7aogwx5zdjdu5bafs7n2jikk2aok4taemz4",
+          "alt": "",
+          "aspectRatio": {
+            "height": 1350,
+            "width": 1080
+          }
+        }
+      ],
+      "counts": {
+        "likes": 0,
+        "reposts": 0,
+        "replies": 0
+      }
+    },
+    {
+      "uri": "at://did:plc:32icriovqwfaxdd4an7fnqmo/app.bsky.feed.post/3mytaqmvurc2x",
+      "rkey": "3mytaqmvurc2x",
+      "url": "https://bsky.app/profile/j0e.me/post/3mytaqmvurc2x",
+      "createdAt": "2026-10-27T03:02:27.168Z",
+      "text": "Negotiation with myself that another software project won't cost much time, money, and effort is a consistent battle.",
+      "segments": [
+        {
+          "text": "Negotiation with myself that another software project won't cost much time, money, and effort is a consistent battle."
+        }
+      ],
+      "images": [],
+      "counts": {
+        "likes": 0,
+        "reposts": 0,
+        "replies": 1
+      }
+    },
+    {
+      "uri": "at://did:plc:32icriovqwfaxdd4an7fnqmo/app.bsky.feed.post/3mymsfwlbnc2o",
+      "rkey": "3mymsfwlbnc2o",
+      "url": "https://bsky.app/profile/j0e.me/post/3mymsfwlbnc2o",
+      "createdAt": "2026-10-24T13:29:57.393Z",
+      "text": "Since AI has access to every sci-fi story ever made, is humanity's fate predetermined?",
+      "segments": [
+        {
+          "text": "Since AI has access to every sci-fi story ever made, is humanity's fate predetermined?"
+        }
+      ],
+      "images": [],
+      "counts": {
+        "likes": 0,
+        "reposts": 0,
+        "replies": 0
+      }
+    },
+    {
+      "uri": "at://did:plc:32icriovqwfaxdd4an7fnqmo/app.bsky.feed.post/3mxungqchff2u",
+      "rkey": "3mxungqchff2u",
+      "url": "https://bsky.app/profile/j0e.me/post/3mxungqchff2u",
+      "createdAt": "2026-10-14T22:57:01.937Z",
+      "text": "Hello World 👋",
+      "segments": [
+        {
+          "text": "Hello World 👋"
+        }
+      ],
+      "images": [],
+      "counts": {
+        "likes": 1,
+        "reposts": 0,
+        "replies": 0
+      }
+    }
+  ]
+}
