@@ -4,20 +4,20 @@ import Icon from "@/components/global/Icon"
 import useBlueskyPosts from "@/hooks/useBlueskyPosts"
 import { summarizePost } from "@/lib/bluesky.mjs"
 import { triggerHaptic } from "@/lib/haptics"
-import { Suspense, lazy, useRef, useState } from "react"
+import useOnDemand from "@/hooks/useOnDemand"
+import { useRef, useState } from "react"
 
 import { postTimeLabel, useNow } from "./PostTime"
 
 // The dialog and Radix load on first use, not with every page.
-const loadDialog = () => import("./LatestPostDialog")
-const LatestPostDialog = lazy(loadDialog)
+const loadDialog = () => import("./LatestPostDialog").then((m) => m.default)
 
 /** The newest Bluesky post as a speech balloon spoken by the logo. */
 export default function LatestPostBalloon() {
   const { posts } = useBlueskyPosts()
   const now = useNow()
   const [open, setOpen] = useState(false)
-  const [used, setUsed] = useState(false)
+  const [Dialog, requestDialog] = useOnDemand(loadDialog)
   const trigger = useRef<HTMLButtonElement>(null)
   const [latest] = posts
   if (!latest) return null
@@ -32,11 +32,13 @@ export default function LatestPostBalloon() {
         type="button"
         aria-haspopup="dialog"
         aria-expanded={open}
-        onPointerDown={loadDialog}
-        onClick={() => {
+        onPointerDown={requestDialog}
+        onClick={async () => {
           triggerHaptic("selection")
-          setUsed(true)
           setOpen(true)
+          if (await requestDialog()) return
+          setOpen(false)
+          window.location.assign(`/posts/${latest.rkey}`)
         }}
         className="relative flex min-w-0 items-center gap-2.5 border-2 border-ink bg-surface px-2 py-1.5 text-sm font-medium text-ink shadow-[3px_3px_0_var(--ink)] transition-[transform,box-shadow] duration-75 animate-in fade-in zoom-in-75 fill-mode-both [animation-delay:400ms] [animation-duration:250ms] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_var(--ink)] motion-reduce:animate-none lg:px-3 lg:py-2 lg:shadow-[4px_4px_0_var(--ink)] xl:max-w-[300px]"
       >
@@ -74,15 +76,13 @@ export default function LatestPostBalloon() {
           {long}
         </span>
       </button>
-      {used && (
-        <Suspense>
-          <LatestPostDialog
-            post={latest}
-            open={open}
-            onOpenChange={setOpen}
-            returnFocusTo={trigger}
-          />
-        </Suspense>
+      {Dialog && (
+        <Dialog
+          post={latest}
+          open={open}
+          onOpenChange={setOpen}
+          returnFocusTo={trigger}
+        />
       )}
     </>
   )
