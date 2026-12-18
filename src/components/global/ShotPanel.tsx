@@ -5,7 +5,8 @@ import type { Screenshot } from "@/lib/screenshots"
 import { Device } from "@present-day/device"
 import { clsx } from "clsx"
 import Image from "next/image"
-import { type ReactNode, Suspense, lazy, useState } from "react"
+import useOnDemand from "@/hooks/useOnDemand"
+import { type ReactNode, useState } from "react"
 
 function shotClassName(shot: Screenshot, screenshots: Screenshot[]) {
   if (shot.kind === "wide") return "w-full max-w-[1080px]"
@@ -25,10 +26,9 @@ function shotSizes(shot: Screenshot) {
 // The lightbox and its carousel and dialog code load on first use, not
 // with the page.
 const loadLightbox = () =>
-  import("@/components/global/ScreenshotLightbox").then((module) => ({
-    default: module.ScreenshotLightbox,
-  }))
-const ScreenshotLightbox = lazy(loadLightbox)
+  import("@/components/global/ScreenshotLightbox").then(
+    (module) => module.ScreenshotLightbox,
+  )
 
 function PhoneFrame({ children }: { children: ReactNode }) {
   return (
@@ -89,6 +89,7 @@ export function ShotPanel({
 }) {
   const [open, setOpen] = useState<number | null>(null)
   const [opener, setOpener] = useState<HTMLButtonElement | null>(null)
+  const [Lightbox, requestLightbox] = useOnDemand(loadLightbox)
 
   return (
     <div
@@ -102,11 +103,14 @@ export function ShotPanel({
           key={shot.src}
           type="button"
           aria-haspopup="dialog"
-          onPointerDown={loadLightbox}
-          onClick={(event) => {
+          onPointerDown={requestLightbox}
+          onClick={async (event) => {
             triggerHaptic("selection")
             setOpener(event.currentTarget)
             setOpen(index)
+            if (await requestLightbox()) return
+            setOpen(null)
+            window.location.assign(shot.src)
           }}
           className={clsx(
             "block cursor-zoom-in transition-transform hover:-translate-y-0.5 motion-reduce:transition-none",
@@ -131,16 +135,14 @@ export function ShotPanel({
           </Framed>
         </button>
       ))}
-      {opener && (
-        <Suspense>
-          <ScreenshotLightbox
-            title={title}
-            screenshots={screenshots}
-            index={open}
-            onClose={() => setOpen(null)}
-            returnFocusTo={opener}
-          />
-        </Suspense>
+      {Lightbox && opener && (
+        <Lightbox
+          title={title}
+          screenshots={screenshots}
+          index={open}
+          onClose={() => setOpen(null)}
+          returnFocusTo={opener}
+        />
       )}
     </div>
   )

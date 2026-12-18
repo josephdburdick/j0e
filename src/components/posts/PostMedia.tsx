@@ -14,13 +14,13 @@ function PostImages({ images }: Pick<BlueskyPost, "images">) {
           href={image.fullsize}
           target="_blank"
           rel="noreferrer"
-          aria-label={image.alt ? undefined : "Open image"}
+          aria-label={image.alt.trim() ? undefined : "Open image"}
           className="block bg-sunk"
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- remote CDN image in a static export */}
           <img
             src={image.thumb}
-            alt={image.alt}
+            alt={image.alt.trim()}
             loading="lazy"
             width={image.aspectRatio?.width}
             height={image.aspectRatio?.height}
