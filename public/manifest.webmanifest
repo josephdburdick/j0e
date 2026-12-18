@@ -1,6 +1,6 @@
 {
   "start_url": "/",
-  "name": "Joe Burdick - Senior Software Engineer Portfolio",
+  "name": "Joe Burdick",
   "short_name": "Joe Burdick",
   "description": "Portfolio and resume of Joe Burdick, Senior Software Engineer with 20+ years of experience in web development, React, TypeScript, and design systems.",
   "categories": [
@@ -42,16 +42,25 @@
   ],
   "screenshots": [
     {
-      "src": "/assets/images/meta/iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_portrait.png",
-      "sizes": "393x852",
+      "src": "/assets/images/install/narrow-home.png",
+      "sizes": "780x1688",
       "type": "image/png",
-      "form_factor": "narrow"
+      "form_factor": "narrow",
+      "label": "Home"
     },
     {
-      "src": "/assets/images/meta/iPad_Pro_portrait.png",
-      "sizes": "1024x1366",
+      "src": "/assets/images/install/narrow-posts.png",
+      "sizes": "780x1688",
       "type": "image/png",
-      "form_factor": "wide"
+      "form_factor": "narrow",
+      "label": "Posts"
+    },
+    {
+      "src": "/assets/images/install/wide-home.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Home"
     }
   ],
   "theme_color": "#000000",
