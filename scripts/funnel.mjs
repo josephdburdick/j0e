@@ -1,5 +1,6 @@
 // Prints the last 30 days of the j0e.me funnel from Workers Analytics
-// Engine: page views, /start views by source, and sent inquiries by source.
+// Engine: page views, /start views by source, and sent and failed inquiries
+// by source.
 //
 // Needs CLOUDFLARE_ACCOUNT_ID and a CLOUDFLARE_API_TOKEN with the
 // "Account Analytics: Read" permission, from your shell, never the repo.
@@ -55,18 +56,24 @@ for (const [path, count] of [...byPath]
 const sources = new Set(
   rows.filter((row) => row.path === "/start").map((row) => row.source),
 )
-console.log("\n/start by source       views   sent   rate")
+console.log("\n/start by source       views   sent failed   rate")
 for (const source of sources) {
   const opened = sum(
     (row) =>
       row.type === "view" && row.path === "/start" && row.source === source,
   )
   const sent = sum((row) => row.type === "submit" && row.source === source)
+  const failed = sum((row) => row.type === "failed" && row.source === source)
   const rate = opened ? `${Math.round((sent / opened) * 100)}%` : "-"
   console.log(
-    `  ${(source || "(none)").padEnd(18)} ${String(opened).padStart(6)} ${String(sent).padStart(6)} ${rate.padStart(6)}`,
+    `  ${(source || "(none)").padEnd(18)} ${String(opened).padStart(6)} ${String(sent).padStart(6)} ${String(failed).padStart(6)} ${rate.padStart(6)}`,
   )
 }
 console.log(
   `\nInquiries sent: ${sum((row) => row.type === "submit")} of ${sum((row) => row.type === "view" && row.path === "/start")} /start views`,
 )
+const failed = sum((row) => row.type === "failed")
+if (failed)
+  console.log(
+    `Failed to send: ${failed}. They're saved in D1: npm run inquiries`,
+  )

@@ -1,4 +1,6 @@
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+import { DatabaseSync } from "node:sqlite"
 import { test } from "node:test"
 
 import { SENDER, buildEmail, emptyAnswers } from "../src/lib/startForm.ts"
@@ -245,11 +247,81 @@ test("a sent inquiry is counted once, by source", async () => {
   ])
 })
 
-test("a failed send is not counted", async () => {
+test("a failed send is counted as failed, not as a submit", async () => {
   const { points, EVENTS } = dataset()
   const { env, fetchImpl } = setup({ sendThrows: true, env: { EVENTS } })
   await handleStart(post(valid), env, fetchImpl)
+  assert.deepEqual(points, [
+    { blobs: ["failed", "/start", "hero"], indexes: ["failed"] },
+  ])
+})
+
+test("a beacon can't report a failed send", async () => {
+  const { points, EVENTS } = dataset()
+  const { env } = setup({ env: { EVENTS } })
+  await worker.fetch(beacon({ type: "failed", path: "/start" }), env)
   assert.deepEqual(points, [])
+})
+
+function d1() {
+  const raw = new DatabaseSync(":memory:")
+  raw.exec(
+    readFileSync(
+      new URL("../migrations/0001_inquiries.sql", import.meta.url),
+      "utf8",
+    ),
+  )
+  const DB = {
+    prepare: (sql) => ({
+      bind: (...values) => ({
+        first: async () => raw.prepare(sql).get(...values) ?? null,
+        run: async () => raw.prepare(sql).run(...values),
+      }),
+    }),
+  }
+  return { DB, rows: () => raw.prepare("SELECT * FROM inquiries").all() }
+}
+
+test("an inquiry is saved, then marked sent once the email goes out", async () => {
+  const { DB, rows } = d1()
+  const { env, fetchImpl } = setup({ env: { DB } })
+  const response = await handleStart(post(valid), env, fetchImpl)
+  assert.equal(response.status, 200)
+  const [row] = rows()
+  assert.equal(row.email, "sam@shiftboard.example")
+  assert.equal(row.via, "hero")
+  assert.equal(JSON.parse(row.answers).company, "Shiftboard")
+  assert.ok(row.sent_at)
+  assert.equal(row.error, null)
+})
+
+test("a failed send keeps the inquiry, with the reason", async () => {
+  const { DB, rows } = d1()
+  const { env, fetchImpl } = setup({ sendThrows: true, env: { DB } })
+  const response = await handleStart(post(valid), env, fetchImpl)
+  assert.equal(response.status, 502)
+  const [row] = rows()
+  assert.equal(row.sent_at, null)
+  assert.equal(row.error, "send: E_X")
+})
+
+test("a broken database never blocks the email", async () => {
+  const DB = {
+    prepare: () => {
+      throw new Error("no such table")
+    },
+  }
+  const { env, sent, fetchImpl } = setup({ env: { DB } })
+  const response = await handleStart(post(valid), env, fetchImpl)
+  assert.equal(response.status, 200)
+  assert.equal(sent.length, 1)
+})
+
+test("a rejected Turnstile token saves nothing", async () => {
+  const { DB, rows } = d1()
+  const { env, fetchImpl } = setup({ verified: false, env: { DB } })
+  await handleStart(post(valid), env, fetchImpl)
+  assert.equal(rows().length, 0)
 })
 
 function beacon(body, { origin = "https://j0e.me", method = "POST" } = {}) {

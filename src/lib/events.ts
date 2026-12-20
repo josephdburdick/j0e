@@ -1,6 +1,7 @@
 import { VIA_TAGS, type Via } from "./startForm.ts"
 
-export type EventType = "view" | "submit"
+/** `failed` is only ever written by /api/start, never accepted from a beacon. */
+export type EventType = "view" | "submit" | "failed"
 
 export type SiteEvent = { type: EventType; path: string; from: Via | null }
 
