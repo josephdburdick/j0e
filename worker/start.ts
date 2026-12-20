@@ -8,6 +8,7 @@ import {
   toAnswers,
   validateAll,
 } from "../src/lib/startForm.ts"
+import { type InquiryDb, markInquiry, saveInquiry } from "./inquiries.ts"
 
 type EmailAddress = { email: string; name: string }
 
@@ -25,6 +26,8 @@ export interface Env {
   }
   CONTACT_TO: string
   TURNSTILE_SECRET: string
+  /** D1 database `j0e`: a copy of every inquiry that passes Turnstile. */
+  DB?: InquiryDb
   /** Workers Analytics Engine; absent in tests and local dev without it. */
   EVENTS?: {
     writeDataPoint(point: { blobs: string[]; indexes: string[] }): void
@@ -126,6 +129,7 @@ export async function handleStart(
     return reply(400, { ok: false, error: "invalid", fields })
   }
 
+  const id = await saveInquiry(env.DB, answers)
   const email = buildEmail(answers)
   try {
     await env.EMAIL.send({
@@ -137,13 +141,14 @@ export async function handleStart(
       html: email.html,
     })
   } catch (error) {
-    console.error(
-      "start: send failed",
-      (error as { code?: string })?.code ?? "unknown",
-    )
+    const code = (error as { code?: string })?.code ?? "unknown"
+    console.error("start: send failed", code)
+    await markInquiry(env.DB, id, `send: ${code}`)
+    record(env, { type: "failed", path: "/start", from: answers.via })
     return reply(502, { ok: false, error: "send" })
   }
 
+  await markInquiry(env.DB, id, null)
   record(env, { type: "submit", path: "/start", from: answers.via })
   return reply(200, { ok: true })
 }

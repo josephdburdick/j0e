@@ -425,6 +425,12 @@ export default function StartForm() {
             </button>
           )}
         </div>
+        {last && (
+          <p className="text-[14px] text-dim">
+            I keep what you send only to reply to you. I never share it or
+            add you to a mailing list, and I’ll delete it if you&nbsp;ask.
+          </p>
+        )}
       </form>
     </div>
   )

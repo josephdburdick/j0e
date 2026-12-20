@@ -19,4 +19,12 @@
   "analytics_engine_datasets": [
     { "binding": "EVENTS", "dataset": "j0e_events" },
   ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "j0e",
+      "database_id": "9a16e0df-c717-42e8-90b7-3dcf30420bf6",
+      "migrations_dir": "migrations",
+    },
+  ],
 }
