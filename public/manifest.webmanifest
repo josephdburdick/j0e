@@ -42,23 +42,23 @@
   ],
   "screenshots": [
     {
-      "src": "/assets/images/install/narrow-home.png",
+      "src": "/assets/images/install/narrow-home.webp",
       "sizes": "780x1688",
-      "type": "image/png",
+      "type": "image/webp",
       "form_factor": "narrow",
       "label": "Home"
     },
     {
-      "src": "/assets/images/install/narrow-posts.png",
+      "src": "/assets/images/install/narrow-posts.webp",
       "sizes": "780x1688",
-      "type": "image/png",
+      "type": "image/webp",
       "form_factor": "narrow",
       "label": "Posts"
     },
     {
-      "src": "/assets/images/install/wide-home.png",
+      "src": "/assets/images/install/wide-home.webp",
       "sizes": "1280x800",
-      "type": "image/png",
+      "type": "image/webp",
       "form_factor": "wide",
       "label": "Home"
     }
