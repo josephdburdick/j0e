@@ -17,11 +17,11 @@ bg:
 
 # SVG logo GIF fills (J0eLogoSvgSlot / Logo hover pool)
 logoSvgHoverGifs:
-  - https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExcHRrcGM1aXpkeGF5cTdlcXNyYTRjZjVmb3ltdTNkdXE2bHR0bXk2YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/elzCnIQAjQMWA/giphy.gif
-  - https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGk1ZXhlZjJpeHR0MHhrZDZnNzl5eDBuNHJjOXFnZ255Z2J6a2w1cCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o84U78CXEB2opZd4I/giphy.gif
-  - https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3N2U2aDhtejVwanRjZmlxOWptaHFlYmdtOHEyczFqdHQwaDcyam9mayZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/f6qMGmXuOdkwU/giphy.gif
-  - https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWJsejF4cWg4Nzl1bmRoZno1cHZrZzVwbWIyN2FoMjhwa3FhcGY4OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0MYtKkFdVsaRN4J2/giphy.gif
-  - https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExYWVwejJyeTJnd2FlMHYzMDNyeHR6ODB3cTA2N3U0MzYzcXY4cHViZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xTiTngbPfNnMY1cZi0/giphy.gif
+  - https://media.giphy.com/media/elzCnIQAjQMWA/200w.webp
+  - https://media.giphy.com/media/3o84U78CXEB2opZd4I/200w.webp
+  - https://media.giphy.com/media/f6qMGmXuOdkwU/200w.gif
+  - https://media.giphy.com/media/l0MYtKkFdVsaRN4J2/200w.webp
+  - https://media.giphy.com/media/xTiTngbPfNnMY1cZi0/200w.webp
 
 links:
   linkedin:
