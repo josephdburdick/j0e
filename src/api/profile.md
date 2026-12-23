@@ -19,9 +19,15 @@ bg:
 logoSvgHoverGifs:
   - https://media.giphy.com/media/elzCnIQAjQMWA/200w.webp
   - https://media.giphy.com/media/3o84U78CXEB2opZd4I/200w.webp
-  - https://media.giphy.com/media/f6qMGmXuOdkwU/200w.gif
   - https://media.giphy.com/media/l0MYtKkFdVsaRN4J2/200w.webp
   - https://media.giphy.com/media/xTiTngbPfNnMY1cZi0/200w.webp
+  - https://media.giphy.com/media/3oEhmIDWKdv2yZAaTm/200w.webp
+  - https://media.giphy.com/media/l3fQimpJ15KnrwDiU/200w.webp
+  - https://media.giphy.com/media/20KNY9lMa9a24ddaiF/200w.webp
+  - https://media.giphy.com/media/TF1754g0SHMxOgYiuN/200w.webp
+  - https://media.giphy.com/media/4VVZEa3pJMAPwekxuq/200w.webp
+  - https://media.giphy.com/media/dtRtziZF2px2skZV4J/200w.webp
+  - https://media.giphy.com/media/xT9Ighw18Ay7f0cIjS/200w.webp
 
 links:
   linkedin:
