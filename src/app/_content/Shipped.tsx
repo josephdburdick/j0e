@@ -1,76 +1,18 @@
 import api from "@/api"
 import { Chapter, ChapterIntro, ChapterMark } from "@/components/global/Chapter"
 import { ShotPanel } from "@/components/global/ShotPanel"
-import type { Screenshot } from "@/lib/screenshots"
+import {
+  AppLinks,
+  AppModes,
+  formatReleased,
+} from "@/components/projects/AppParts"
+import { type App, projectPath } from "@/lib/projectPages"
 import { cn } from "@/lib/utils"
-import Image from "next/image"
-
-type AppLink = {
-  url: string
-  label: string
-  badge?: { light: string; dark: string; width?: number; height?: number }
-}
-
-type StoreLink = AppLink & Required<Pick<AppLink, "badge">>
-
-type Modes = {
-  title: string
-  items: { name: string; note: string }[]
-  link?: AppLink
-}
-
-type App = {
-  name: string
-  featured?: boolean
-  tagline: string
-  description: string
-  status: string
-  released?: string
-  links: AppLink[]
-  tags: string[]
-  screenshots: Screenshot[]
-  modes?: Modes
-}
+import Link from "next/link"
 
 type Upcoming = { stage: string; name: string; note: string }
 
-const formatReleased = (value: string) =>
-  new Date(value).toLocaleString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  })
-
-// Store guidelines require the stores' own badge artwork for this wording.
-function StoreBadge({ link }: { link: StoreLink }) {
-  const { badge } = link
-  const { width = 120, height = 40 } = badge
-  return (
-    <a href={link.url} className="inline-block py-1">
-      <Image
-        src={badge.light}
-        alt={link.label}
-        width={width}
-        height={height}
-        className="h-11 w-auto dark:hidden"
-      />
-      <Image
-        src={badge.dark}
-        alt={link.label}
-        width={width}
-        height={height}
-        className="hidden h-11 w-auto dark:block"
-      />
-    </a>
-  )
-}
-
 function AppDetails({ app }: { app: App }) {
-  const storeLinks = app.links.filter(
-    (link): link is StoreLink => link.badge !== undefined,
-  )
-  const textLinks = app.links.filter((link) => !link.badge)
   return (
     <div className="flex min-w-0 flex-[2_1_340px] flex-col gap-3.5">
       <p
@@ -82,46 +24,15 @@ function AppDetails({ app }: { app: App }) {
         {app.status}
         {app.released && <> · {formatReleased(app.released)}</>}
       </p>
-      <h3 className="display text-[32px] leading-[1.08]">{app.name}</h3>
+      <h3 className="display text-[32px] leading-[1.08]">
+        <Link href={projectPath(app.slug)} className="underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-brand hover:decoration-brand">
+          {app.name}
+        </Link>
+      </h3>
       <p className="text-[19px] font-medium">{app.tagline}</p>
       <p className="text-dim">{app.description}</p>
       <p className="font-mono text-[13px] text-dim">{app.tags.join(", ")}</p>
-      {storeLinks.length > 0 && (
-        <div className="flex flex-wrap items-center gap-x-3">
-          {storeLinks.map((link) => (
-            <StoreBadge key={link.url} link={link} />
-          ))}
-        </div>
-      )}
-      {textLinks.map((link) => (
-        <a key={link.url} href={link.url} className="text-link self-start">
-          {link.label}
-        </a>
-      ))}
-    </div>
-  )
-}
-
-function AppModes({ modes }: { modes: Modes }) {
-  return (
-    <div className="flex min-w-0 flex-[2_1_340px] flex-col gap-3.5">
-      <h4 className="label text-xs text-dim">{modes.title}</h4>
-      <dl className="flex flex-col border-t-2 border-ink">
-        {modes.items.map((item) => (
-          <div
-            key={item.name}
-            className="flex flex-wrap gap-x-5 gap-y-1 border-b border-line py-3.5"
-          >
-            <dt className="flex-[0_0_170px] font-semibold">{item.name}</dt>
-            <dd className="flex-[1_1_200px] text-dim">{item.note}</dd>
-          </div>
-        ))}
-      </dl>
-      {modes.link && (
-        <a href={modes.link.url} className="text-link self-start">
-          {modes.link.label}
-        </a>
-      )}
+      <AppLinks links={app.links} />
     </div>
   )
 }

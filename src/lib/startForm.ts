@@ -1,3 +1,5 @@
+import { PROJECT_SLUGS, type ProjectSlug } from "./projectSlugs.ts"
+
 export type Intent = "product" | "existing" | "system" | "contract" | "other"
 export type StepId = "intent" | "details" | "message" | "contact"
 export type Via =
@@ -9,6 +11,7 @@ export type Via =
   | "menu"
   | "shortcut"
   | "header"
+  | `project-${ProjectSlug}`
 
 export type Answers = {
   intent: Intent | null
@@ -162,6 +165,7 @@ export const VIA_TAGS: Via[] = [
   "menu",
   "shortcut",
   "header",
+  ...PROJECT_SLUGS.map((slug) => `project-${slug}` as const),
 ]
 
 export const LIMITS = {
@@ -238,9 +242,13 @@ export function withFrom(url: string, via: Via): string {
   return `${path}?${params}`
 }
 
-export function viaFrom(search: string): Via | null {
-  const tag = new URLSearchParams(search).get("from")
+/** A known source tag, or a project page's own `project-<slug>`. */
+export function toVia(tag: unknown): Via | null {
   return VIA_TAGS.find((via) => via === tag) ?? null
+}
+
+export function viaFrom(search: string): Via | null {
+  return toVia(new URLSearchParams(search).get("from"))
 }
 
 export function validateStep(step: StepId, answers: Answers): Errors {
@@ -344,7 +352,7 @@ export function toAnswers(raw: unknown): Answers {
     name: str(input.name),
     email: str(input.email),
     company: str(input.company),
-    via: VIA_TAGS.find((via) => via === input.via) ?? null,
+    via: toVia(input.via),
   }
 }
 
