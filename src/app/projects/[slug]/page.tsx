@@ -15,6 +15,7 @@ import {
   projectPages,
   projectPath,
   projectVia,
+  shownQuote,
 } from "@/lib/projectPages"
 import { PROJECT_SLUGS } from "@/lib/projectSlugs"
 import { snapshotPosts } from "@/lib/snapshotPosts"
@@ -121,6 +122,7 @@ const titleClassName =
 
 function AppBody({ project }: { project: ProjectPage & { kind: "app" } }) {
   const { app } = project
+  const quote = shownQuote(app)
   return (
     <>
       <header className="flex flex-col gap-6">
@@ -140,6 +142,18 @@ function AppBody({ project }: { project: ProjectPage & { kind: "app" } }) {
       <div className="flex flex-wrap items-start gap-x-14 gap-y-10">
         <div className="flex min-w-0 flex-[2_1_340px] flex-col gap-3.5">
           <p className="max-w-[62ch] text-dim">{app.description}</p>
+          {quote && (
+            <figure className="flex max-w-[62ch] flex-col gap-2 border-l-2 border-brand pl-5">
+              <blockquote className="text-xl font-medium">
+                “{quote.text}”
+              </blockquote>
+              {quote.by && (
+                <figcaption className="label text-xs text-dim">
+                  {quote.by}
+                </figcaption>
+              )}
+            </figure>
+          )}
           <AppLinks links={app.links} />
         </div>
         <dl className="flex min-w-0 flex-[1_1_300px] flex-col border-t-2 border-ink">
@@ -148,6 +162,7 @@ function AppBody({ project }: { project: ProjectPage & { kind: "app" } }) {
             <Fact term="Released">{formatReleased(app.released)}</Fact>
           )}
           <Fact term="Stack">{app.tags.join(", ")}</Fact>
+          {app.result && <Fact term="So far">{app.result}</Fact>}
         </dl>
       </div>
       {app.modes && (
@@ -296,7 +311,10 @@ export default async function ProjectPageRoute({ params }: Props) {
           )}
         </nav>
       </main>
-      <SiteFooter from={via} />
+      <SiteFooter
+        from={via}
+        headline={project.kind === "app" ? project.app.ask : undefined}
+      />
     </>
   )
 }

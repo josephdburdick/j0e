@@ -164,6 +164,116 @@ apps:
       - url: https://whereisjohnny.com
         label: whereisjohnny.com
     tags: [Vite, Cloudflare Workers, PWA, Maps]
+    result: 6,007 motorcycle miles and 50 stops in 4 countries, as of December 24, 2026.
+    ask: Taking a trip people will want to follow? I'll build the map.
+    build:
+      title: How it's built
+      items:
+        - name: The delay runs on the server
+          note: Johnny picks how far behind the public map runs. The server leaves out every location newer than that before it answers, so a visitor's browser never receives one.
+        - name: Posting with no signal
+          note: Photos and words wait on his phone and go out when the signal comes back, dated to the moment he tapped Post.
+        - name: Photos carry no location
+          note: His phone redraws each photo before it uploads, which drops the GPS data the camera wrote into the file.
+        - name: A link for each person
+          note: Everyone in the family gets their own, and Johnny can turn one off without touching the rest. The database keeps only a hash of each link.
+        - name: Honest miles
+          note: Only the motorcycle counts. Flights, ferries and buses are drawn on the map and add nothing to the total.
+        - name: Free to run
+          note: It's built to stay on Cloudflare's free plan. The map is MapLibre with OpenFreeMap tiles, and notifications are web push, so there's no bill for maps, texts or email.
+  - name: Kate French
+    slug: kate-french
+    screenshots:
+      - src: /assets/images/shots/kate-french-desktop.webp
+        capture:
+          url: https://katefrench.me/
+          scheme: light
+        kind: desktop
+        url: katefrench.me
+        width: 1440
+        height: 900
+        alt: "Kate French's homepage: her portrait beside a short introduction, above four sales numbers that start with 1 in 4 meetings becoming a client"
+      - src: /assets/images/shots/kate-french-contact-mobile.webp
+        capture:
+          url: https://katefrench.me/contact
+          scheme: light
+        kind: mobile
+        width: 804
+        height: 1556
+        alt: "Kate French's contact form on a phone, step 1 of 5: What brings you here?"
+    tagline: A personal site that books her sales calls.
+    description: >
+      Kate signs New York venues and event organizers to a ticketing platform.
+      Her site opens with her numbers, saves inquiries as leads, and lets a
+      visitor ask for a call at a time her calendar is free. She approves each
+      call from her email and edits the site from her phone.
+    status: Live · Dec 2026
+    links:
+      - url: https://katefrench.me
+        label: katefrench.me
+    tags: [Vite, React, Hono, Cloudflare Workers, D1, three.js]
+    quote:
+      text:
+      by: Kate French
+    ask: Want a site that books your calls? I'll build it.
+    build:
+      title: How it's built
+      items:
+        - name: Saved first, emailed second
+          note: An inquiry goes into the database before the email goes out. If the email fails, Kate still has the lead.
+        - name: Only times she's free
+          note: The form offers open times from her Google Calendar. If the calendar can't be read, it offers no times instead of wrong ones.
+        - name: Nothing books itself
+          note: Kate gets Confirm and Decline links by email. Confirm checks the calendar again, creates the event with a Google Meet link and emails the visitor. If the time doesn't suit her, she can suggest another.
+        - name: An editor on her phone
+          note: One private link opens it, with no account to set up. She can change her numbers, the homepage text and her resume, and read her leads. The database keeps only a hash of the link.
+        - name: A city made of her numbers
+          note: Buildings on a 10 by 10 grid light up to show each result. The three.js code loads only when the city is near the screen, and a flat grid takes its place where 3D can't run or motion is turned off.
+  - name: Betania
+    slug: betania
+    screenshots:
+      - src: /assets/images/shots/betania-desktop.webp
+        kind: desktop
+        url: betania.me
+        width: 1440
+        height: 900
+        alt: "Betania's homepage in green and pink, with one of her paintings: a red-haired figure with green wings curled inside an oval"
+      - src: /assets/images/shots/betania-mobile.webp
+        kind: mobile
+        width: 804
+        height: 1556
+        alt: "Betania's homepage on a phone: her name in pink, a See the work button and the same painting"
+    tagline: An artist's own site, run from her phone.
+    description: >
+      Betania posts paintings, sketchbooks and creatures as they happen,
+      including work she hasn't finished. Her old Tumblr posts came with her,
+      visitors can ask for a note when something new goes up, and she picks the
+      site's colors herself.
+    status: Live · Dec 2026
+    links:
+      - url: https://betania.me
+        label: betania.me
+    tags: [Hono, Cloudflare Workers, D1, R2, Web Push]
+    result: 92 Tumblr posts from 2010 to 2015 moved over with her.
+    quote:
+      text:
+      by: Betania
+    ask: Want a home for your art that you run from your phone? I'll build it.
+    build:
+      title: How it's built
+      items:
+        - name: Ten minutes to change her mind
+          note: A new picture appears on her site at once, then waits ten minutes before it goes to her Tumblr or to anyone's phone. If she undoes it in that time, it never leaves.
+        - name: No double posts
+          note: When a post to Tumblr fails, the site looks for the first attempt on her blog before it tries again.
+        - name: Signing in without a password
+          note: She opens a private link and taps a button. The link alone does nothing, because message apps open links to make previews.
+        - name: Her pictures stay hers
+          note: Other websites can't embed them, apart from her Tumblr and feed readers. Known AI crawlers and bulk download tools are refused, while search engines and link previews still get in.
+        - name: Notes with no sign-up
+          note: Visitors can hear about new art without an account or an email address. On an iPhone they add the site to the Home Screen first, because that's where notes work.
+        - name: A backup every night
+          note: New pictures and a dated copy of the data go to separate storage. The backup never deletes or replaces a picture it already has.
 upcoming:
   - stage: In stealth
     name: Rack

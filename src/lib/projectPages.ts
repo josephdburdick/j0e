@@ -30,6 +30,12 @@ export type App = {
   modes?: Modes
   /** How it works underneath, shown on the project page only. */
   build?: Modes
+  /** One sourced figure and the date it was read, shown beside the stack. */
+  result?: string
+  /** The client's own words. Shows nothing until `text` is filled in. */
+  quote?: { text?: string | null; by?: string | null }
+  /** Replaces the contact headline at the foot of this project's page. */
+  ask?: string
 }
 
 export type WorkProject = {
@@ -77,6 +83,12 @@ function roleYears({ start, end }: ExperienceRole["date"]) {
   return year(start) === year(end)
     ? String(year(start))
     : `${year(start)}–${year(end)}`
+}
+
+/** The quote to show, or null while its text is still empty. */
+export function shownQuote(app: Pick<App, "quote">) {
+  const text = app.quote?.text?.trim()
+  return text ? { text, by: app.quote?.by?.trim() || null } : null
 }
 
 export const projectPath = (slug: string) => `/projects/${slug}`
