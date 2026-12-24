@@ -22,6 +22,10 @@ const pages = readdirSync(OUT, { recursive: true, encoding: "utf8" })
     }
   })
 
+if (pages.length === 0) {
+  console.log("FAIL no built pages found in out/")
+  process.exit(1)
+}
 const problems = checkSite(pages)
 for (const problem of problems) console.log(`FAIL ${problem}`)
 console.log(

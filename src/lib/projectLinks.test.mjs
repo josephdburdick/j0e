@@ -72,3 +72,8 @@ test("store apps are SoftwareApplications, the rest CreativeWorks", () => {
   assert.equal(shotClock.datePublished, "2026-11-02")
   assert.equal(shotClock.url, "https://j0e.me/projects/shot-clock")
 })
+
+test("an accented letter next to a name is part of the word, not a boundary", () => {
+  assert.deepEqual(slugs("smart fieldsé"), [])
+  assert.deepEqual(slugs("Smart Fields."), ["smart-fields"])
+})

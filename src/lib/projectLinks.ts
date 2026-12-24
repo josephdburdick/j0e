@@ -9,7 +9,7 @@ type PostLike = {
 const escape = (term: string) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
 const whole = (term: string) =>
-  new RegExp(`(?<![a-z0-9])${escape(term)}(?![a-z0-9])`, "g")
+  new RegExp(`(?<![\\p{L}\\p{N}])${escape(term)}(?![\\p{L}\\p{N}])`, "gu")
 
 const names = (page: ProjectPage) =>
   [page.name, ...(page.kind === "app" ? (page.app.aliases ?? []) : [])].map(

@@ -250,7 +250,13 @@ export default async function ProjectPageRoute({ params }: Props) {
                       href={`/posts/${post.rkey}`}
                       className="flex-[1_1_260px] underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-brand hover:decoration-brand"
                     >
-                      {clipWords(post.text, 140)}
+                      {clipWords(
+                        post.text ||
+                          post.external?.title ||
+                          post.external?.description ||
+                          "",
+                        140,
+                      )}
                     </Link>
                   </li>
                 ))}
