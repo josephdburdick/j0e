@@ -116,7 +116,7 @@ apps:
         url: whereisjohnny.com
         width: 1440
         height: 900
-        alt: "Where Is Johnny on desktop: a globe with the route from New York to Baja California beside the trip feed"
+        alt: "Where Is Johnny on desktop: a globe with the route from New York down through Mexico to Havana, beside photos from day 120 in Cuba"
       - src: /assets/images/shots/where-is-johnny-mobile.webp
         kind: mobile
         width: 804
