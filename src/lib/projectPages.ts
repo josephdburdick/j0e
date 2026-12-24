@@ -28,6 +28,8 @@ export type App = {
   tags: string[]
   screenshots: Screenshot[]
   modes?: Modes
+  /** How it works underneath, shown on the project page only. */
+  build?: Modes
 }
 
 export type WorkProject = {

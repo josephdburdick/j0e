@@ -155,6 +155,11 @@ function AppBody({ project }: { project: ProjectPage & { kind: "app" } }) {
           <AppModes modes={app.modes} heading="h2" />
         </div>
       )}
+      {app.build && (
+        <div className="flex">
+          <AppModes modes={app.build} heading="h2" />
+        </div>
+      )}
     </>
   )
 }
