@@ -60,8 +60,13 @@ export function checkPage(path, html) {
   return { title, description, problems }
 }
 
+const isPost = (path) => path.startsWith("/posts/")
+
 /**
- * Checks every page and that no two share a title or a description.
+ * Checks every page and that no two share a title or a description. Two
+ * posts may: their titles are cut from what was posted, so two posts that
+ * open with the same words, or two with no text on the same day, would
+ * otherwise fail the build over content rather than code.
  * @param {{ path: string, html: string }[]} pages
  * @returns {string[]} one line per problem, empty when all is well
  */
@@ -75,8 +80,9 @@ export function checkSite(pages) {
       const value = page[key].trim()
       if (!value) continue
       const first = seen[key].get(value)
-      if (first) problems.push(`${path}: same ${key} as ${first}`)
-      else seen[key].set(value, path)
+      if (!first) seen[key].set(value, path)
+      else if (!(isPost(path) && isPost(first)))
+        problems.push(`${path}: same ${key} as ${first}`)
     }
   }
   return problems

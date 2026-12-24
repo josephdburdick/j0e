@@ -70,3 +70,16 @@ test("two pages can't share a title or a description", () => {
     "/projects/shot-clock: same description as /projects/cue-quest",
   ])
 })
+
+test("two posts may share a title, since it comes from what was posted", () => {
+  const post = (rkey) => ({
+    path: `/posts/${rkey}`,
+    html: page({
+      title: "Shipped.",
+      description: "Shipped.",
+      canonical: `https://j0e.me/posts/${rkey}`,
+      types: ["Person", "WebSite", "SocialMediaPosting"],
+    }),
+  })
+  assert.deepEqual(checkSite([post("abc123"), post("def456")]), [])
+})
