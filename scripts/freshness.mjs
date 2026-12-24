@@ -31,6 +31,7 @@ const API = "src/api"
 // Pages keep drawing after `load`: map tiles, a globe, web fonts.
 const SETTLE_MS = 8000
 const LINK_TIMEOUT_MS = 20000
+const LINKS_AT_ONCE = 8
 const WEBP_QUALITY = 0.82
 
 const content = fm(readFileSync(join(API, "apps.md"), "utf8")).attributes
@@ -116,14 +117,14 @@ for (const shot of retake) {
       console.log(`same     ${shot.src} (${(result.share * 100).toFixed(1)}%)`)
       continue
     }
-    if (!dryRun) writeFileSync(file, Buffer.from(result.webp, "base64"))
-    changed.push({
+    const entry = {
       ...shot,
       url: shot.capture.url,
       share: result.share,
-      stale: staleNumbers(shot.alt, text),
-      sizeChanged: result.width !== shot.width || result.height !== shot.height,
-    })
+      stale: staleNumbers(shot.alt ?? "", text),
+    }
+    if (!dryRun) writeFileSync(file, Buffer.from(result.webp, "base64"))
+    changed.push(entry)
     console.log(`changed  ${shot.src} (${(result.share * 100).toFixed(1)}%)`)
   } catch (error) {
     failed.push({ ...shot, error: String(error.message).split("\n")[0] })
@@ -140,7 +141,7 @@ const urls = [
   ),
 ].sort()
 
-async function check(url) {
+async function status(url) {
   try {
     const response = await fetch(url, {
       redirect: "follow",
@@ -148,12 +149,25 @@ async function check(url) {
       headers: { "user-agent": "Mozilla/5.0 (compatible; link-check)" },
     })
     await response.body?.cancel()
-    return { url, status: response.status, state: linkState(response.status) }
+    return response.status
   } catch {
-    return { url, status: null, state: linkState(null) }
+    return null
   }
 }
-const links = await Promise.all(urls.map(check))
+
+// One slow answer shouldn't fail the week's run, so a broken link gets a
+// second try before it is reported.
+async function check(url) {
+  let answer = await status(url)
+  if (linkState(answer) === "broken") answer = await status(url)
+  return { url, status: answer, state: linkState(answer) }
+}
+
+const links = []
+for (let start = 0; start < urls.length; start += LINKS_AT_ONCE)
+  links.push(
+    ...(await Promise.all(urls.slice(start, start + LINKS_AT_ONCE).map(check))),
+  )
 for (const link of links.filter((link) => link.state !== "ok"))
   console.log(`${link.state.padEnd(8)} ${link.url} (${link.status ?? "no answer"})`)
 

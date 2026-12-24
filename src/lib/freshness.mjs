@@ -93,7 +93,7 @@ export function reportMarkdown(report) {
         "|---|---|",
         `| ![before](${raw(repo, before, shot.src)}) | ![after](${raw(repo, after, shot.src)}) |`,
         "",
-        `Alt text: "${shot.alt}"`,
+        `Alt text: "${shot.alt ?? ""}"`,
         "",
       )
       if (shot.stale.length)

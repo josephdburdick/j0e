@@ -12,9 +12,9 @@
     "fetch:npm": "node scripts/fetch-npm-downloads.mjs",
     "fetch:bluesky": "node scripts/fetch-bluesky-posts.mjs",
     "funnel": "node scripts/funnel.mjs",
+    "freshness": "node scripts/freshness.mjs",
     "test": "node --test \"src/**/*.test.{mjs,ts}\" \"worker/**/*.test.mjs\"",
     "budget": "node scripts/check-js-budget.mjs",
-    "freshness": "node scripts/freshness.mjs",
     "inquiries": "npx wrangler@4 d1 execute j0e --remote --command \"SELECT id, created_at, via, name, email, sent_at, error FROM inquiries ORDER BY id DESC LIMIT 25\""
   },
   "dependencies": {
