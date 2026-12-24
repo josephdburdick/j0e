@@ -2,7 +2,7 @@
 title: Open source
 headline: Parts I needed, published for anyone.
 intro: >
-  Each one came out of a product above. The name opens a demo you can drag on
+  Each one came out of a product above. Most names open a demo you can try on
   a phone. Counts are npm downloads over the last 30 days.
 github:
   url: https://github.com/josephdburdick
@@ -36,4 +36,12 @@ projects:
     npm: "@present-day/animated-number"
     demo: https://present-day.github.io/animated-number/
     summary: A number that animates only the digits that change
+  - name: drill-down
+    npm: "@present-day/drill-down"
+    demo: https://present-day.github.io/drill-down/
+    summary: Side panels where Back goes up one level at a time
+  - name: back-stack
+    npm: "@present-day/back-stack"
+    demo: https://github.com/present-day/back-stack
+    summary: A hook that makes Back close the top sheet, not the page
 ---

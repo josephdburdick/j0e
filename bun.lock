@@ -5,7 +5,7 @@
     "": {
       "name": "j0e.me",
       "dependencies": {
-        "@present-day/carousel": "0.0.2",
+        "@present-day/carousel": "0.0.6",
         "@present-day/device": "0.2.3",
         "@radix-ui/react-dialog": "^1.1.15",
         "@radix-ui/react-icons": "^1.3.2",
@@ -211,7 +211,7 @@
 
     "@pkgjs/parseargs": ["@pkgjs/parseargs@0.11.0", "", {}, "sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg=="],
 
-    "@present-day/carousel": ["@present-day/carousel@0.0.2", "", { "peerDependencies": { "react": ">=18.0.0", "react-dom": ">=18.0.0" } }, "sha512-3IMMi4m9pC6WRkNQkQGFqbYK6RbfjG9EH9AFUp3dFCsEAHr967HvNhCA70m07iRLcUrC+r7YuZciC3Ob02rv4g=="],
+    "@present-day/carousel": ["@present-day/carousel@0.0.6", "", { "peerDependencies": { "react": ">=18.0.0", "react-dom": ">=18.0.0" } }, "sha512-KziwRXegIZG7VZpVrZob2d9X30DOKUPQsO5I1PqmFAoAUfsG0Nr+q/aKYsoxKZGpATfvpAErIuCTB+7FJmhlFg=="],
 
     "@present-day/device": ["@present-day/device@0.2.3", "", { "dependencies": { "clsx": "^2.1.1" }, "peerDependencies": { "react": ">=18.0.0", "react-dom": ">=18.0.0" } }, "sha512-XnyRuI7VTiR1lQAz8Y1lkG8VKI5sGYYvQnSDMEeuvGQdPPjyKb6xiaTO70p06pVUH5HvkEj+VBypMSrGu7hfsg=="],
 
