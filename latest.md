@@ -4,13 +4,13 @@ Mobile Lighthouse on the live site, 2026-12-24, commit f437557. Each number is t
 |---|---|---|---|---|---|---|
 | / | 98 | 100 | 100 | 100 | 1.7 s | 0.026 |
 | /start | 99 | 100 | 100 | 100 | 1.6 s | 0 |
-| /resume | 99 | 100 | 100 | 100 | 1.7 s | 0 |
+| /resume | 98 | 100 | 100 | 100 | 1.7 s | 0 |
 | /links | 99 | 100 | 100 | 100 | 1.6 s | 0 |
-| /posts | 99 | 100 | 100 | 100 | 1.6 s | 0 |
+| /posts | 98 | 100 | 100 | 100 | 1.6 s | 0 |
 | /projects/shot-clock | 99 | 100 | 100 | 100 | 1.7 s | 0 |
-| /projects/cue-quest | 98 | 100 | 100 | 100 | 1.8 s | 0 |
+| /projects/cue-quest | 98 | 100 | 100 | 100 | 1.9 s | 0 |
 | /projects/pooltabl-es | 98 | 100 | 100 | 100 | 1.8 s | 0 |
-| /projects/where-is-johnny | 99 | 100 | 100 | 100 | 1.8 s | 0.002 |
+| /projects/where-is-johnny | 98 | 100 | 100 | 100 | 1.8 s | 0.002 |
 | /projects/smart-fields | 99 | 100 | 100 | 100 | 1.6 s | 0 |
 | /projects/agent-schedule-requests | 99 | 100 | 100 | 100 | 1.6 s | 0 |
 | /projects/app-layout-and-navigation | 99 | 100 | 100 | 100 | 1.6 s | 0 |
