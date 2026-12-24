@@ -36,6 +36,21 @@ apps:
           width: 564
           height: 168
     tags: [Expo, React Native, Supabase Realtime, i18n]
+    build:
+      title: How it's built
+      items:
+        - name: The display owns the clock
+          note: A running clock is stored as a deadline, and the display counts down to it. The network carries commands, never ticks, so the countdown, the colors and the buzzer keep working when the venue's wifi drops.
+        - name: Pairing
+          note: A six-character code, shown as a QR, pairs a phone with the display. The code leaves out 0, 1, I and O because someone reads it off a screen across a dim bar. A tablet is paired once and reconnects on later nights.
+        - name: Sync
+          note: Supabase Realtime broadcast only. No tables, no migrations and no sign-in.
+        - name: A core with no framework
+          note: The timer and the protocol are plain TypeScript that may not import React Native, Expo or Supabase, and a lint rule enforces it. That keeps them testable in plain Node.
+        - name: Tests
+          note: They include a property test that proves the protocol settles on the same state when commands arrive duplicated or out of order.
+        - name: Spectators
+          note: The page the crowd follows is the static web export of the same app.
     modes:
       title: Three ways to run it
       items:
