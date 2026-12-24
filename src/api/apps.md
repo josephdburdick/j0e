@@ -7,6 +7,7 @@ intro: >
 apps:
   - name: Cue Quest Shot Clock
     slug: shot-clock
+    aliases: [shot clock]
     featured: true
     screenshots:
       - src: /assets/images/shots/shot-clock-demo.webp
