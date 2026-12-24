@@ -8,7 +8,9 @@
         "http://localhost:4173/posts",
         "http://localhost:4173/resume",
         "http://localhost:4173/links",
-        "http://localhost:4173/start"
+        "http://localhost:4173/start",
+        "http://localhost:4173/projects/cue-quest",
+        "http://localhost:4173/projects/design-token-migration"
       ],
       "numberOfRuns": 3,
       "settings": {

@@ -1,4 +1,4 @@
-import { VIA_TAGS, type Via } from "./startForm.ts"
+import { type Via, toVia } from "./startForm.ts"
 
 /** `failed` is only ever written by /api/start, never accepted from a beacon. */
 export type EventType = "view" | "submit" | "failed"
@@ -16,6 +16,5 @@ export function toEvent(input: unknown): SiteEvent | null {
   if (body.type !== "view" && body.type !== "submit") return null
   if (typeof body.path !== "string" || body.path.length > 80) return null
   if (!PATH.test(body.path)) return null
-  const from = VIA_TAGS.find((via) => via === body.from) ?? null
-  return { type: body.type, path: body.path, from }
+  return { type: body.type, path: body.path, from: toVia(body.from) }
 }

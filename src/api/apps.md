@@ -6,6 +6,7 @@ intro: >
   layer is mine.
 apps:
   - name: Cue Quest Shot Clock
+    slug: shot-clock
     featured: true
     screenshots:
       - src: /assets/images/shots/shot-clock-demo.webp
@@ -48,6 +49,7 @@ apps:
         url: https://shotclock.cue.quest/demo
         label: Try the demo
   - name: Cue Quest
+    slug: cue-quest
     screenshots:
       - src: /assets/images/shots/cue-quest-explore.webp
         kind: mobile
@@ -87,6 +89,7 @@ apps:
         label: cue.quest
     tags: [Next.js, TypeScript, Supabase]
   - name: Pooltabl.es
+    slug: pooltabl-es
     screenshots:
       - src: /assets/images/shots/pooltabl-es-home.webp
         kind: desktop
@@ -110,6 +113,7 @@ apps:
         label: pooltabl.es
     tags: [Next.js, Cloudflare Pages, SEO]
   - name: Where Is Johnny
+    slug: where-is-johnny
     screenshots:
       - src: /assets/images/shots/where-is-johnny-desktop.webp
         kind: desktop

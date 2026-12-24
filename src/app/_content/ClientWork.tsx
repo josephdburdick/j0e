@@ -1,13 +1,7 @@
 import api from "@/api"
 import { Chapter, ChapterIntro, ChapterMark } from "@/components/global/Chapter"
+import { type WorkProject, projectPath } from "@/lib/projectPages"
 import Link from "next/link"
-
-type WorkProject = {
-  client: string
-  years: string
-  name: string
-  summary: string
-}
 
 export default async function ClientWork() {
   const data = await api()
@@ -27,7 +21,12 @@ export default async function ClientWork() {
               {project.client}, {project.years}
             </span>
             <h3 className="flex-[1_1_220px] text-[19px] font-semibold">
-              {project.name}
+              <Link
+                href={projectPath(project.slug)}
+                className="underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-brand hover:decoration-brand"
+              >
+                {project.name}
+              </Link>
             </h3>
             <p className="flex-[2_1_340px] text-base text-dim">
               {project.summary}

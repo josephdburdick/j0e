@@ -1,9 +1,11 @@
 import api from "@/api"
+import { type Via, withFrom } from "@/lib/startForm"
 import Link from "next/link"
 
 type FooterLink = { label: string; url: string }
 
-export async function SiteFooter() {
+/** `from` replaces the contact CTA's source tag, for pages that count their own. */
+export async function SiteFooter({ from }: { from?: Via } = {}) {
   const data = await api()
   const { contact, footer } = data.site.attributes
   const { name } = data.profile.attributes
@@ -24,7 +26,7 @@ export async function SiteFooter() {
           </h2>
           <div className="flex flex-[1_1_280px] flex-col items-start gap-4">
             <a
-              href={contact.cta.url}
+              href={from ? withFrom(contact.cta.url, from) : contact.cta.url}
               className="bg-on-brand px-[26px] py-4 font-semibold text-brand transition-opacity hover:opacity-90"
             >
               {contact.cta.label}
