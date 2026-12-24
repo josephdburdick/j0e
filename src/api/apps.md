@@ -89,12 +89,18 @@ apps:
   - name: Pooltabl.es
     screenshots:
       - src: /assets/images/shots/pooltabl-es-home.webp
+        capture:
+          url: https://pooltabl.es/
+          scheme: light
         kind: desktop
         url: pooltabl.es
         width: 1440
         height: 900
         alt: "The Pooltabl.es homepage: buy, sell, move, and repair pool tables anywhere in the US, with a service and city search"
       - src: /assets/images/shots/pooltabl-es-city-mobile.webp
+        capture:
+          url: https://pooltabl.es/us/ny/new-york/
+          scheme: light
         kind: mobile
         width: 804
         height: 1556
@@ -112,12 +118,18 @@ apps:
   - name: Where Is Johnny
     screenshots:
       - src: /assets/images/shots/where-is-johnny-desktop.webp
+        capture:
+          url: https://whereisjohnny.com/
+          scheme: dark
         kind: desktop
         url: whereisjohnny.com
         width: 1440
         height: 900
         alt: "Where Is Johnny on desktop: a globe with the route from New York down through Mexico to Havana, beside photos from day 120 in Cuba"
       - src: /assets/images/shots/where-is-johnny-mobile.webp
+        capture:
+          url: https://whereisjohnny.com/
+          scheme: dark
         kind: mobile
         width: 804
         height: 1556
