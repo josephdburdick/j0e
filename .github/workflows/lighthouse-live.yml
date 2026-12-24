@@ -1,0 +1,69 @@
+name: Live Lighthouse
+
+on:
+  workflow_run:
+    workflows: ["Deploy to Cloudflare"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  # Medians are appended to the lighthouse-history branch, which no deploy
+  # watches, so recording them never triggers another deploy.
+  contents: write
+  issues: write
+
+concurrency:
+  group: lighthouse-live
+  cancel-in-progress: true
+
+env:
+  ISSUE_TITLE: Live Lighthouse is under 95
+
+jobs:
+  measure:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      # An edge can serve the previous deploy for a while after it finishes.
+      - name: Wait for the deploy to reach every edge
+        if: github.event_name == 'workflow_run'
+        run: sleep 90
+      - name: Lighthouse, three runs per page
+        id: run
+        run: node scripts/lighthouse-live.mjs --out "$RUNNER_TEMP/lighthouse"
+      - name: Summary
+        run: cat "$RUNNER_TEMP/lighthouse/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Record the medians
+        run: |
+          history="$RUNNER_TEMP/history"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin lighthouse-history > /dev/null; then
+            git fetch origin lighthouse-history
+            git worktree add -B lighthouse-history "$history" FETCH_HEAD
+          else
+            git worktree add --detach "$history"
+            git -C "$history" switch --orphan lighthouse-history
+          fi
+          cat "$RUNNER_TEMP/lighthouse/record.json" >> "$history/history.jsonl"
+          echo >> "$history/history.jsonl"
+          cp "$RUNNER_TEMP/lighthouse/report.md" "$history/latest.md"
+          git -C "$history" add history.jsonl latest.md
+          git -C "$history" commit -m "Lighthouse medians for ${GITHUB_SHA::7}"
+          git -C "$history" push origin lighthouse-history
+      - name: Open or update the issue
+        if: steps.run.outputs.low == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file "$RUNNER_TEMP/lighthouse/report.md"
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file "$RUNNER_TEMP/lighthouse/report.md"
+          fi
