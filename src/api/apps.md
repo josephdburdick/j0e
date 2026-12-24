@@ -170,7 +170,11 @@ apps:
       title: How it's built
       items:
         - name: The delay runs on the server
-          note: Johnny picks how far behind the public map runs. The server leaves out every location newer than that before it answers, so a visitor's browser never receives one.
+          note: Johnny picks how far behind the public map runs. The server leaves out every location newer than that before it answers, so a visitor's browser never receives one. Share cards and the feed are read through the same delay.
+        - name: A card for every stop
+          note: Each post, stop and story has a Share button, and its link shows that stop's photo when pasted into a message. A stop with no photo gets a drawing of the route so far.
+        - name: The route follows the road
+          note: Each leg on the bike is routed once with the free OSRM router and stored. The mileage doesn't read the roads, so the total didn't change.
         - name: Posting with no signal
           note: Photos and words wait on his phone and go out when the signal comes back, dated to the moment he tapped Post.
         - name: Photos carry no location
@@ -270,8 +274,10 @@ apps:
           note: She opens a private link and taps a button. The link alone does nothing, because message apps open links to make previews.
         - name: Her pictures stay hers
           note: Other websites can't embed them, apart from her Tumblr and feed readers. Known AI crawlers and bulk download tools are refused, while search engines and link previews still get in.
-        - name: Notes with no sign-up
-          note: Visitors can hear about new art without an account or an email address. On an iPhone they add the site to the Home Screen first, because that's where notes work.
+        - name: Notes with no sign-up, or email
+          note: Visitors can hear about new art on their phone without an account or an email address. On an iPhone they add the site to the Home Screen first, because that's where notes work. Anyone who prefers email confirms their address first, and the Stop link in every email deletes it.
+        - name: Fixing a post
+          note: She can change the words, the hashtags or a picture's description after posting, or swap in a different picture. It keeps its place.
         - name: A backup every night
           note: New pictures and a dated copy of the data go to separate storage. The backup never deletes or replaces a picture it already has.
 upcoming:
