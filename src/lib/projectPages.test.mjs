@@ -3,7 +3,12 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { test } from "node:test"
 
-import { projectPages, projectPath, projectVia } from "./projectPages.ts"
+import {
+  projectPages,
+  projectPath,
+  projectVia,
+  shownQuote,
+} from "./projectPages.ts"
 import { PROJECT_SLUGS } from "./projectSlugs.ts"
 import { toVia, viaFrom } from "./startForm.ts"
 
@@ -59,4 +64,25 @@ test("client pages take their roles from the résumé", () => {
   ])
   const smart = pages.find((page) => page.slug === "smart-fields")
   assert.equal(smart.roles[0].years, "2026")
+})
+
+test("a quote shows only once it has words", () => {
+  assert.equal(shownQuote({}), null)
+  assert.equal(shownQuote({ quote: { text: null, by: "Kate French" } }), null)
+  assert.equal(shownQuote({ quote: { text: "  ", by: "Kate French" } }), null)
+  assert.deepEqual(shownQuote({ quote: { text: " It works. ", by: "Kate" } }), {
+    text: "It works.",
+    by: "Kate",
+  })
+  assert.deepEqual(shownQuote({ quote: { text: "It works." } }), {
+    text: "It works.",
+    by: null,
+  })
+})
+
+test("every quote names who would say it", () => {
+  for (const page of pages) {
+    if (page.kind !== "app" || !page.app.quote) continue
+    assert.ok(page.app.quote.by, page.slug)
+  }
 })

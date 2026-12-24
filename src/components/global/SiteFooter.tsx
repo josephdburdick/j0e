@@ -4,8 +4,14 @@ import Link from "next/link"
 
 type FooterLink = { label: string; url: string }
 
-/** `from` replaces the contact CTA's source tag, for pages that count their own. */
-export async function SiteFooter({ from }: { from?: Via } = {}) {
+/**
+ * `from` replaces the contact CTA's source tag, for pages that count their own.
+ * `headline` replaces the contact headline, for pages with their own ask.
+ */
+export async function SiteFooter({
+  from,
+  headline,
+}: { from?: Via; headline?: string } = {}) {
   const data = await api()
   const { contact, footer } = data.site.attributes
   const { name } = data.profile.attributes
@@ -22,7 +28,7 @@ export async function SiteFooter({ from }: { from?: Via } = {}) {
             id="contact-title"
             className="display flex-[2_1_480px] text-balance text-[clamp(36px,4.8vw,72px)] leading-none tracking-[-0.02em]"
           >
-            {contact.headline}
+            {headline ?? contact.headline}
           </h2>
           <div className="flex flex-[1_1_280px] flex-col items-start gap-4">
             <a

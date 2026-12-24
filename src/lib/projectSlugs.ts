@@ -8,6 +8,8 @@ export const PROJECT_SLUGS = [
   "cue-quest",
   "pooltabl-es",
   "where-is-johnny",
+  "kate-french",
+  "betania",
   "smart-fields",
   "agent-schedule-requests",
   "app-layout-and-navigation",
