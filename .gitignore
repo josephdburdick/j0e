@@ -41,3 +41,4 @@ next-env.d.ts
 # wrangler dev secrets
 .dev.vars
 .lighthouseci
+.lighthouse-live

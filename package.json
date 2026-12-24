@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "lighthouse:live": "node scripts/lighthouse-live.mjs",
     "lint": "eslint .",
     "deploy": "next build && next export",
     "generate-icons": "node scripts/generate-icons.js",
