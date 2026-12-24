@@ -33,6 +33,8 @@ jobs:
       - run: bun run build
       - name: First-load JS budget
         run: node scripts/check-js-budget.mjs
+      - name: Titles, descriptions, canonical URLs and JSON-LD
+        run: node scripts/check-seo.mjs
       - name: Lighthouse (mobile, 4G)
         run: npx -y @lhci/cli@0.15 autorun
       - name: Keep Lighthouse reports

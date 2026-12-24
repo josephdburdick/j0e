@@ -7,7 +7,9 @@ import {
   AppModes,
   formatReleased,
 } from "@/components/projects/AppParts"
-import { SITE } from "@/lib/postMeta.mjs"
+import { SITE, clipWords, formatFullDate } from "@/lib/postMeta.mjs"
+import { projectJsonLd } from "@/lib/projectJsonLd"
+import { postsForProject } from "@/lib/projectLinks"
 import {
   type ProjectPage,
   projectPages,
@@ -16,6 +18,7 @@ import {
   shownQuote,
 } from "@/lib/projectPages"
 import { PROJECT_SLUGS } from "@/lib/projectSlugs"
+import { snapshotPosts } from "@/lib/snapshotPosts"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -134,6 +137,7 @@ function AppBody({ project }: { project: ProjectPage & { kind: "app" } }) {
         title={app.name}
         screenshots={app.screenshots}
         className="py-10"
+        eager
       />
       <div className="flex flex-wrap items-start gap-x-14 gap-y-10">
         <div className="flex min-w-0 flex-[2_1_340px] flex-col gap-3.5">
@@ -229,6 +233,7 @@ export default async function ProjectPageRoute({ params }: Props) {
   const { pages, index, project } = await findProject((await params).slug)
   if (!project) notFound()
   const via = projectVia(project.slug)
+  const posts = postsForProject(project, snapshotPosts, pages)
   const previous = pages[index - 1]
   const next = pages[index + 1]
 
@@ -242,7 +247,50 @@ export default async function ProjectPageRoute({ params }: Props) {
           ) : (
             <ClientBody project={project} />
           )}
+          {posts.length > 0 && (
+            <section
+              aria-labelledby="project-posts"
+              className="flex flex-col gap-3.5"
+            >
+              <h2 id="project-posts" className="label text-xs text-dim">
+                Posts
+              </h2>
+              <ul className="flex flex-col border-t-2 border-ink">
+                {posts.map((post) => (
+                  <li
+                    key={post.rkey}
+                    className="flex flex-wrap gap-x-6 gap-y-1 border-b border-line py-3.5"
+                  >
+                    <time
+                      dateTime={post.createdAt}
+                      className="flex-[0_0_130px] pt-[3px] font-mono text-[13px] text-dim"
+                    >
+                      {formatFullDate(post.createdAt)}
+                    </time>
+                    <Link
+                      href={`/posts/${post.rkey}`}
+                      className="flex-[1_1_260px] underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-brand hover:decoration-brand"
+                    >
+                      {clipWords(
+                        post.text ||
+                          post.external?.title ||
+                          post.external?.description ||
+                          "",
+                        140,
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </article>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(projectJsonLd(project)),
+          }}
+        />
         <nav
           aria-label="More projects"
           className="flex flex-wrap justify-between gap-4 py-8 text-[15px]"

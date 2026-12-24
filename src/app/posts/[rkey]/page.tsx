@@ -11,6 +11,8 @@ import {
   postDescription,
   postTitle,
 } from "@/lib/postMeta.mjs"
+import { projectsForPost } from "@/lib/projectLinks"
+import { projectPages, projectPath } from "@/lib/projectPages"
 import { formatPostDateTime } from "@/lib/relativeTime"
 import { snapshotPost, snapshotPosts } from "@/lib/snapshotPosts"
 import type { Metadata } from "next"
@@ -53,6 +55,7 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound()
   const data = await api()
   const { name } = data.profile.attributes
+  const projects = projectsForPost(post, projectPages(data))
   const index = snapshotPosts.indexOf(post)
   const newer = snapshotPosts[index - 1]
   const older = snapshotPosts[index + 1]
@@ -88,7 +91,23 @@ export default async function PostPage({ params }: Props) {
               className="text-[20px] leading-normal md:text-[24px]"
             />
           )}
-          <PostMedia post={post} />
+          <PostMedia post={post} eager />
+          {projects.length > 0 && (
+            <p className="label flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs">
+              <span className="text-dim">
+                {projects.length > 1 ? "Projects" : "Project"}
+              </span>
+              {projects.map((project) => (
+                <Link
+                  key={project.slug}
+                  href={projectPath(project.slug)}
+                  className="text-brand hover:text-ink"
+                >
+                  {project.name}
+                </Link>
+              ))}
+            </p>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <PostCounts counts={post.counts} />
             <a

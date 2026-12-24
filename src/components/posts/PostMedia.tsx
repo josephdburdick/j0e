@@ -2,13 +2,16 @@ import Icon from "@/components/global/Icon"
 import type { BlueskyPost } from "@/lib/bluesky.mjs"
 import { cn } from "@/lib/utils"
 
-function PostImages({ images }: Pick<BlueskyPost, "images">) {
+function PostImages({
+  images,
+  eager,
+}: Pick<BlueskyPost, "images"> & { eager?: boolean }) {
   if (images.length === 0) return null
   const single = images.length === 1
 
   return (
     <div className={cn("grid gap-1", single ? "max-w-[400px]" : "grid-cols-2")}>
-      {images.map((image) => (
+      {images.map((image, index) => (
         <a
           key={image.fullsize}
           href={image.fullsize}
@@ -21,7 +24,8 @@ function PostImages({ images }: Pick<BlueskyPost, "images">) {
           <img
             src={image.thumb}
             alt={image.alt.trim()}
-            loading="lazy"
+            loading={eager && index === 0 ? "eager" : "lazy"}
+            fetchPriority={eager && index === 0 ? "high" : undefined}
             width={image.aspectRatio?.width}
             height={image.aspectRatio?.height}
             className={cn(
@@ -43,12 +47,22 @@ function hostname(uri: string) {
   }
 }
 
-export default function PostMedia({ post }: { post: BlueskyPost }) {
+/**
+ * `eager` loads the first image with the page. Set it where the post is the
+ * page's main content, so its image isn't held back as the largest paint.
+ */
+export default function PostMedia({
+  post,
+  eager,
+}: {
+  post: BlueskyPost
+  eager?: boolean
+}) {
   const { external, quote, video } = post
 
   return (
     <>
-      <PostImages images={post.images} />
+      <PostImages images={post.images} eager={eager} />
 
       {video && (
         <a
