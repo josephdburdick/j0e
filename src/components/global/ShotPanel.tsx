@@ -82,10 +82,13 @@ export function ShotPanel({
   title,
   screenshots,
   className,
+  eager,
 }: {
   title: string
   screenshots: Screenshot[]
   className?: string
+  /** Loads the shots with the page, for a panel that is the page's main image. */
+  eager?: boolean
 }) {
   const [open, setOpen] = useState<number | null>(null)
   const [opener, setOpener] = useState<HTMLButtonElement | null>(null)
@@ -125,7 +128,8 @@ export function ShotPanel({
               width={shot.width}
               height={shot.height}
               sizes={shotSizes(shot)}
-              loading="lazy"
+              loading={eager ? "eager" : "lazy"}
+              fetchPriority={eager && index === 0 ? "high" : undefined}
               className={
                 shot.kind === "mobile"
                   ? "block size-full object-cover object-top"

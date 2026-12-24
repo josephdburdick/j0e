@@ -91,7 +91,7 @@ export default async function PostPage({ params }: Props) {
               className="text-[20px] leading-normal md:text-[24px]"
             />
           )}
-          <PostMedia post={post} />
+          <PostMedia post={post} eager />
           {projects.length > 0 && (
             <p className="label flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs">
               <span className="text-dim">

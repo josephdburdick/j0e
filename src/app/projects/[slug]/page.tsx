@@ -135,6 +135,7 @@ function AppBody({ project }: { project: ProjectPage & { kind: "app" } }) {
         title={app.name}
         screenshots={app.screenshots}
         className="py-10"
+        eager
       />
       <div className="flex flex-wrap items-start gap-x-14 gap-y-10">
         <div className="flex min-w-0 flex-[2_1_340px] flex-col gap-3.5">
