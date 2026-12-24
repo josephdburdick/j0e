@@ -96,9 +96,9 @@ apps:
         alt: "The Pooltabl.es homepage: buy, sell, move, and repair pool tables anywhere in the US, with a service and city search"
       - src: /assets/images/shots/pooltabl-es-city-mobile.webp
         kind: mobile
-        width: 780
-        height: 1688
-        alt: "The Pooltabl.es New York City page on a phone: 13 service businesses pinned on a map of the city"
+        width: 804
+        height: 1556
+        alt: "The Pooltabl.es New York City page on a phone: 13 service businesses across six categories, from repair and movers to buying consultation"
     tagline: Pool tables and the pros who move them, city by city.
     description: >
       A US marketplace for pool tables and a directory of the pros who move,
@@ -119,9 +119,9 @@ apps:
         alt: "Where Is Johnny on desktop: a globe with the route from New York to Baja California beside the trip feed"
       - src: /assets/images/shots/where-is-johnny-mobile.webp
         kind: mobile
-        width: 780
-        height: 1688
-        alt: "Where Is Johnny on a phone: the globe, day 43, somewhere past Baja California"
+        width: 804
+        height: 1556
+        alt: "Where Is Johnny on a phone: the globe after 120 days, 50 stops and 6,007 miles, last public stop Havana, Cuba"
     tagline: A motorcycle trip you can follow.
     description: >
       One rider, New York City to wherever the road ends. The public map runs
