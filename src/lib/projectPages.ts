@@ -16,6 +16,8 @@ export type Modes = {
 export type App = {
   name: string
   slug: string
+  /** Other names a post might call it by, for linking posts to it. */
+  aliases?: string[]
   featured?: boolean
   tagline: string
   description: string

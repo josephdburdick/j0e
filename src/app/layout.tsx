@@ -39,7 +39,8 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await api()
-  const { title, description } = data.meta.attributes
+  const { title } = data.meta.attributes
+  const description: string = data.meta.attributes.description.trim()
 
   return {
     metadataBase: new URL("https://j0e.me"),
@@ -128,7 +129,7 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
   const data = await api()
-  const { description } = data.meta.attributes
+  const description: string = data.meta.attributes.description.trim()
   const siteData: SiteData = {
     name: data.profile.attributes.name,
     logoGifs: data.profile.attributes.logoSvgHoverGifs ?? [],
