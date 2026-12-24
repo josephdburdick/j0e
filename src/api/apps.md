@@ -151,6 +151,8 @@ apps:
       - url: https://whereisjohnny.com
         label: whereisjohnny.com
     tags: [Vite, Cloudflare Workers, PWA, Maps]
+    result: 6,007 motorcycle miles and 50 stops in 4 countries, as of December 24, 2026.
+    ask: Taking a trip people will want to follow? I'll build the map.
     build:
       title: How it's built
       items:
@@ -197,6 +199,10 @@ apps:
       - url: https://katefrench.me
         label: katefrench.me
     tags: [Vite, React, Hono, Cloudflare Workers, D1, three.js]
+    quote:
+      text:
+      by: Kate French
+    ask: Want a site that books your calls? I'll build it.
     build:
       title: How it's built
       items:
@@ -235,6 +241,11 @@ apps:
       - url: https://betania.me
         label: betania.me
     tags: [Hono, Cloudflare Workers, D1, R2, Web Push]
+    result: 92 Tumblr posts from 2010 to 2015 moved over with her.
+    quote:
+      text:
+      by: Betania
+    ask: Want a home for your art that you run from your phone? I'll build it.
     build:
       title: How it's built
       items:
