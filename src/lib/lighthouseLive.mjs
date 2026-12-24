@@ -27,6 +27,21 @@ export function sitemapUrls(xml) {
 }
 
 /**
+ * Whether a run has every score and metric. Lighthouse can exit cleanly with
+ * a null score, for instance when it never saw a largest paint.
+ * @param {object} run a Lighthouse JSON result
+ */
+export function isComplete(run) {
+  const number = (value) => typeof value === "number" && !Number.isNaN(value)
+  return (
+    CATEGORIES.every(([id]) => number(run.categories?.[id]?.score)) &&
+    ["largest-contentful-paint", "cumulative-layout-shift"].every((id) =>
+      number(run.audits?.[id]?.numericValue),
+    )
+  )
+}
+
+/**
  * Medians across one page's runs.
  * @param {object[]} runs Lighthouse JSON results
  */

@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "lighthouse:live": "node scripts/lighthouse-live.mjs",
     "lint": "eslint .",
     "deploy": "next build && next export",
     "generate-icons": "node scripts/generate-icons.js",
@@ -14,7 +15,6 @@
     "funnel": "node scripts/funnel.mjs",
     "test": "node --test \"src/**/*.test.{mjs,ts}\" \"worker/**/*.test.mjs\"",
     "budget": "node scripts/check-js-budget.mjs",
-    "lighthouse:live": "node scripts/lighthouse-live.mjs",
     "inquiries": "npx wrangler@4 d1 execute j0e --remote --command \"SELECT id, created_at, via, name, email, sent_at, error FROM inquiries ORDER BY id DESC LIMIT 25\""
   },
   "dependencies": {

@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // Runs mobile Lighthouse against every page in the live sitemap, several
 // times each, and records the medians. Throttling is applied to the real
-// load, the same way lighthouserc.json measures the build: Lighthouse's
-// default simulation estimates this site's LCP near 3.3s when the measured
-// value is 1.7s.
+// load, as lighthouserc.json does for the build: Lighthouse's default
+// simulation estimates this site's LCP near 3.3s when the measured value is
+// 1.7s. Requests to /api/ are blocked so these loads aren't counted as page
+// views; the addtohome script still loads, as it does for visitors.
 //
 // Usage: node scripts/lighthouse-live.mjs [--runs 3] [--out <dir>] [--only /path ...]
-// Writes <dir>/record.json and <dir>/report.md, and `low=true|false` to
-// $GITHUB_OUTPUT when it is set.
+// Writes <dir>/record.json and <dir>/report.md, and `low` and `missing`
+// (true|false) to $GITHUB_OUTPUT when it is set.
 import { execFile } from "node:child_process"
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
@@ -15,6 +16,7 @@ import { promisify } from "node:util"
 
 import {
   belowBar,
+  isComplete,
   reportMarkdown,
   sitemapUrls,
   summarize,
@@ -49,13 +51,16 @@ async function lighthouse(path, attempt) {
       `${SITE}${path === "/" ? "" : path}`,
       "--quiet",
       "--throttling-method=devtools",
+      "--blocked-url-patterns=*/api/*",
       "--chrome-flags=--headless=new --no-sandbox",
       "--output=json",
       `--output-path=${file}`,
     ],
     { timeout: 180000 },
   )
-  return JSON.parse(readFileSync(file, "utf8"))
+  const result = JSON.parse(readFileSync(file, "utf8"))
+  if (!isComplete(result)) throw new Error("a score or metric is missing")
+  return result
 }
 
 const pages = {}
@@ -79,7 +84,7 @@ for (const path of paths) {
 
 const record = {
   date: new Date().toISOString(),
-  sha: process.env.GITHUB_SHA ?? "local",
+  sha: process.env.DEPLOYED_SHA || process.env.GITHUB_SHA || "local",
   pages,
 }
 const missing = paths.filter((path) => !pages[path])
@@ -93,5 +98,5 @@ console.log(`\n${report}`)
 if (process.env.GITHUB_OUTPUT)
   appendFileSync(
     process.env.GITHUB_OUTPUT,
-    `low=${belowBar(pages).length > 0 || missing.length > 0}\n`,
+    `low=${belowBar(pages).length > 0}\nmissing=${missing.length > 0}\n`,
   )

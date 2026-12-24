@@ -3,6 +3,7 @@ import { test } from "node:test"
 
 import {
   belowBar,
+  isComplete,
   median,
   reportMarkdown,
   sitemapUrls,
@@ -71,4 +72,14 @@ test("the report has a row per page and names what's under the bar", () => {
     reportMarkdown({ ...record, pages: { "/": record.pages["/"] } }),
     /Every page is at 95 or above/,
   )
+})
+
+test("a run with a null score or a missing metric is not complete", () => {
+  assert.equal(isComplete(run(99, 1700)), true)
+  const noScore = run(99, 1700)
+  noScore.categories.performance.score = null
+  assert.equal(isComplete(noScore), false)
+  const noShift = run(99, 1700)
+  delete noShift.audits["cumulative-layout-shift"].numericValue
+  assert.equal(isComplete(noShift), false)
 })
