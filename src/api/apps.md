@@ -115,7 +115,7 @@ apps:
         url: pooltabl.es
         width: 1440
         height: 900
-        alt: "The Pooltabl.es homepage: buy, sell, move, and repair pool tables anywhere in the US, with a service and city search"
+        alt: "The Pooltabl.es homepage: find the specialists who move or fix pool tables in your city and what they charge, with a service and city search"
       - src: /assets/images/shots/pooltabl-es-city-mobile.webp
         capture:
           url: https://pooltabl.es/us/ny/new-york/
