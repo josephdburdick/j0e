@@ -42,6 +42,6 @@ projects:
     summary: Side panels where Back goes up one level at a time
   - name: back-stack
     npm: "@present-day/back-stack"
-    demo: https://github.com/present-day/back-stack
+    demo: https://present-day.github.io/back-stack/
     summary: A hook that makes Back close the top sheet, not the page
 ---
