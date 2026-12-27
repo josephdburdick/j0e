@@ -1,4 +1,4 @@
-Mobile Lighthouse on the live site, 2026-12-26, commit 8e1b2a9. Each number is the median of the page's runs.
+Mobile Lighthouse on the live site, 2026-12-27, commit 8e1b2a9. Each number is the median of the page's runs.
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
 |---|---|---|---|---|---|---|
@@ -9,10 +9,10 @@ Mobile Lighthouse on the live site, 2026-12-26, commit 8e1b2a9. Each number is t
 | /posts | 99 | 100 | 100 | 100 | 1.6 s | 0 |
 | /projects/shot-clock | 99 | 100 | 100 | 100 | 1.7 s | 0 |
 | /projects/cue-quest | 98 | 100 | 100 | 100 | 1.8 s | 0 |
-| /projects/pooltabl-es | 99 | 100 | 100 | 100 | 1.8 s | 0 |
+| /projects/pooltabl-es | 99 | 100 | 100 | 100 | 1.7 s | 0 |
 | /projects/where-is-johnny | 99 | 100 | 100 | 100 | 1.8 s | 0.002 |
 | /projects/kate-french | 99 | 100 | 100 | 100 | 1.8 s | 0 |
-| /projects/betania | 99 | 100 | 100 | 100 | 1.8 s | 0 |
+| /projects/betania | 99 | 100 | 100 | 100 | 1.7 s | 0 |
 | /projects/smart-fields | 99 | 100 | 100 | 100 | 1.6 s | 0 |
 | /projects/agent-schedule-requests | 99 | 100 | 100 | 100 | 1.6 s | 0 |
 | /projects/app-layout-and-navigation | 99 | 100 | 100 | 100 | 1.6 s | 0 |
