@@ -3,8 +3,9 @@
 // times each, and records the medians. Throttling is applied to the real
 // load, as lighthouserc.json does for the build: Lighthouse's default
 // simulation estimates this site's LCP near 3.3s when the measured value is
-// 1.7s. Requests to /api/ are blocked so these loads aren't counted as page
-// views; the addtohome script still loads, as it does for visitors.
+// 1.7s. Requests to /api/ and to Cloudflare's Web Analytics beacon are blocked
+// so these loads aren't counted as page views in either place; the addtohome
+// script still loads, as it does for visitors.
 //
 // Usage: node scripts/lighthouse-live.mjs [--runs 3] [--out <dir>] [--only /path ...]
 // Writes <dir>/record.json and <dir>/report.md, and `low` and `missing`
@@ -52,6 +53,7 @@ async function lighthouse(path, attempt) {
       "--quiet",
       "--throttling-method=devtools",
       "--blocked-url-patterns=*/api/*",
+      "--blocked-url-patterns=*cloudflareinsights.com*",
       "--chrome-flags=--headless=new --no-sandbox",
       "--output=json",
       `--output-path=${file}`,
