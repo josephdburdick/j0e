@@ -1,10 +1,10 @@
-Mobile Lighthouse on the live site, 2027-01-01, commit 63dc9e5. Each number is the median of the page's runs.
+Mobile Lighthouse on the live site, 2027-01-02, commit 63dc9e5. Each number is the median of the page's runs.
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
 |---|---|---|---|---|---|---|
 | / | 87 | 100 | 100 | 100 | 1.7 s | 0.232 |
 | /start | 88 | 100 | 100 | 100 | 1.6 s | 0.232 |
-| /resume | 87 | 100 | 100 | 100 | 1.6 s | 0.232 |
+| /resume | 88 | 100 | 100 | 100 | 1.6 s | 0.232 |
 | /links | 88 | 100 | 100 | 100 | 1.6 s | 0.232 |
 | /posts | 88 | 100 | 100 | 100 | 1.6 s | 0.232 |
 | /projects/shot-clock | 87 | 100 | 100 | 100 | 2.0 s | 0.232 |
@@ -34,7 +34,7 @@ Under 95:
 
 - /: Performance 87
 - /start: Performance 88
-- /resume: Performance 87
+- /resume: Performance 88
 - /links: Performance 88
 - /posts: Performance 88
 - /projects/shot-clock: Performance 87
